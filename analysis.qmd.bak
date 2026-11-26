@@ -1,0 +1,381 @@
+---
+title: "Analysis: Disorganized Schizotypy and Experiences"
+format:
+  html:
+    toc: true
+    toc-depth: 6
+execute: 
+ warning: FALSE
+---
+
+# Preparation
+## Load Packages
+```{r}
+# remotes::install_github('cdriveraus/ctsem', force = T)
+# ctJuliaInstall()
+pacman::p_load(tidyverse, haven, ctsem, ntfy)
+Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9")  # same topic you subscribed to in the phone app
+```
+
+## Import Raw Dataset
+```{r}
+org_data <- read_sav("data/tk_2020.sav")
+data <- org_data
+```
+
+### Rename Dataset
+```{r}
+names(data) <- tolower(names(data))
+```
+
+### Subset Dataset
+
+```{r}
+data <- data %>%
+    select(
+        # Demo, Markers
+        id, day, beep, date, time,
+        # Disorganized Schizotypy
+        zdis,
+        # Stressful Situations
+        esm25,
+        # Negative Affect
+        esm02, esm03, esm06,
+        # Disorganized Experiences
+        esm04, esm07, esm10
+    )
+```
+
+## Create Time Variable
+
+```{r}
+data <- data %>%
+  mutate(
+    datetime = as_datetime(date) + time 
+  ) %>%
+  group_by(id) %>%
+  arrange(datetime, .by_group = TRUE) %>%
+  mutate(
+    time_hour = as.numeric(difftime(datetime, first(datetime), units = "hours"))
+  ) %>%
+  mutate(
+    time_day = as.numeric(difftime(datetime, first(datetime), units = "days"))
+  ) %>%
+  ungroup()
+```
+
+### Drop Missing Time
+```{r}
+org_count <- data %>%
+  nrow()
+org_count
+clean_count <- data %>% 
+  filter(!is.na(time_day)) %>%
+  nrow()
+clean_count
+
+org_count - clean_count
+```
+
+:::callout-note
+We only lost 36 responses, miniscule.
+:::
+
+```{r}
+data <- data %>% 
+  filter(!is.na(time_day))
+```
+
+```{r}
+data <- data %>%
+  group_by(id) %>%
+  mutate(time_day = time_day + (ave(time_day, time_day, FUN = seq_along) - 1) / 1440) %>%
+  ungroup() %>%
+  arrange(id, time_day) %>%
+  mutate(across(c(zdis,
+        # Stressful Situations
+        esm25,
+        # Negative Affect
+        esm02, esm03, esm06,
+        # Disorganized Experiences
+        esm04, esm07, esm10), as.numeric)) %>%
+  as.data.frame()
+```
+
+```{r}
+data <- data %>%
+  group_by(id) %>%
+  arrange(time_hour, .by_group = TRUE) %>%
+  mutate(gap = time_hour - lag(time_hour)) %>%
+  filter(is.na(gap) | gap >= 5/60) %>%        # drop beeps < 5 min after the previous one
+  select(-gap) %>%
+  ungroup() %>%
+  mutate(across(c(zdis, esm25, esm02, esm03, esm06, esm04, esm07, esm10),
+                as.numeric)) %>%
+  as.data.frame()
+
+# sanity check: should be 0
+data %>% group_by(id) %>% summarise(min_gap = min(diff(time_hour))) %>%
+  filter(min_gap < 5/60) %>% nrow()
+```
+
+# Descriptives
+## What is N?
+```{r}
+n_distinct(data$id)
+```
+
+### Create Composite Variables
+
+```{r}
+data <- data %>%
+    mutate(esm_na = rowMeans(across(c(esm02, esm03, esm06)), na.rm = F)) %>%
+     mutate(esm_dis = rowMeans(across(c(esm04, esm07, esm10)), na.rm = F))
+```
+
+
+## All Variables
+
+```{r}
+tidySEM::descriptives(data) %>%
+  select(name, n, missing, unique, mean, sd, min, max, range, skew, kurt) %>%
+  mutate(across(where(is.numeric), ~round(.x, 2))) %>%
+  DT::datatable()
+```
+
+# Visualization
+
+```{r}
+#| include: false
+# cust function
+bar_pct <- function(data, var) {
+  ggplot(data, aes({{ var }})) +
+    geom_bar(aes(y = after_stat(count / sum(count) * 100))) +
+    geom_text(aes(y = after_stat(count / sum(count) * 100),
+                  label = after_stat(paste0(round(count / sum(count) * 100, 1), "%"))),
+              stat = "count", vjust = -0.3) +
+    labs(y = "Percent") +
+    scale_y_continuous(expand = expansion(mult = c(0, 0.15)))
+}
+```
+## Composite Variables
+
+```{r}
+library(patchwork)
+bar_pct(data, esm_na) +
+bar_pct(data, esm_dis)
+```
+## Items
+### Negative Affect
+
+```{r}
+(bar_pct(data, esm02) +
+bar_pct(data, esm03) +
+bar_pct(data, esm06)) +
+  plot_layout(ncol = 2)
+```
+
+### Disorganized Experiences
+
+```{r}
+(bar_pct(data, esm04) +
+bar_pct(data, esm07) +
+bar_pct(data, esm10)) +
+  plot_layout(ncol = 2)
+```
+
+### Stressful Situation
+
+```{r}
+bar_pct(data, esm25)
+```
+
+# Analysis
+## SSIT-DIS
+```{r}
+ctJuliaSetup(threads = 10, force = TRUE)
+
+ssit_dis_me_mod <- ctModelLavaan('
+  # Measurement: one censored indicator per process (loading fixed to 1)
+  ssit =~ esm25
+  dis  =~ esm_dis
+  esm25  ~~ 0*esm25
+  esm_dis ~~ 0*esm_dis
+
+  # Drift: "Y ~ X" = effect of X on the rate of change of Y
+  ssit ~ ssit_ssit*ssit + ssit_dis*dis
+  dis  ~ dis_ssit*ssit  + dis_dis*dis
+
+  # Person-varying drift effects
+  ssit_ssit ~~ ssit_ssit
+  ssit_dis  ~~ ssit_dis
+  dis_ssit  ~~ dis_ssit
+  dis_dis   ~~ dis_dis
+
+  # zdis moderates each drift effect
+  ssit_ssit ~ zdis
+  ssit_dis  ~ zdis
+  dis_ssit  ~ zdis
+  dis_dis   ~ zdis
+
+  # Person-varying diffusion (noise) SDs; noise covariance free, not varying
+  diff_ssit ~~ diff_ssit
+  diff_dis  ~~ diff_dis
+
+  # Indicator intercepts: person-varying by default; zdis predicts them
+  mm_esm25   ~ zdis
+  mm_esm_dis ~ zdis
+
+  # Initial means fixed at 0 (levels carried by the intercepts)
+  T0m_ssit ~ 0*1
+  T0m_dis  ~ 0*1
+',
+  type = "ct", id = "id", time = "time_hour",
+  manifestNames = c("esm25", "esm_dis"),
+  latentNames   = c("ssit", "dis"),
+  TIpredNames   = "zdis", tipredDefault = FALSE,
+  manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
+  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+                      1/6, 1),    # esm_dis: mean of 3, steps of 1/3 -> halfwidth 1/6
+                    2, 2, byrow = TRUE)
+)
+
+# Check: 8 random effects; zdis on 4 drifts + 2 intercepts; diagonal MANIFESTVAR
+ssit_dis_me_mod$pars %>%
+  filter(!is.na(param)) %>%
+  distinct(param, .keep_all = TRUE) %>%
+  select(matrix, row, col, param, indvarying, starts_with("zdis"))
+```
+
+```{r}
+#| eval: false
+ssit_dis_me_op <- ctFit(
+  data, 
+  ssit_dis_me_mod, 
+  priors = TRUE,
+  cores = 10)
+
+summary(ssit_dis_me_op)   # should show no "not identified" warning
+
+ssit_dis_me_op_imp <- ctModelImprove(ssit_dis_me_op, reduceOnly = TRUE)
+summary(ssit_dis_me_op_imp$fit)                             # see what it reduced or removed
+
+# 2. Sample for reportable intervals
+ssit_dis_me_samp <- ctFitUncertainty(
+  ssit_dis_me_op_imp$fit, 
+  method = "sample",
+  cores = 10,
+  control = list(
+    chains = 4, 
+    maxDraws = 40000, 
+    minESS = 200,
+    rhatTarget = 1.01,
+    processes = T,
+    seed = 2026))
+
+saveRDS(ssit_dis_me_samp, "model_objects/ssit_dis_me_samp.rds")
+ntfy::ntfy_send("done running")
+```
+
+
+```{r}
+ctDiscretePars(
+  ssit_dis_me_samp,
+  standardise = T,
+  plot = T
+)
+```
+
+
+## SSIT-NA
+```{r}
+ctJuliaSetup(threads = 10, force = TRUE)
+
+ssit_na_me_mod <- ctModelLavaan('
+  # Measurement: one censored indicator per process (loading fixed to 1)
+  ssit =~ esm25
+  na  =~ esm_na
+  esm25  ~~ 0*esm25
+  esm_na ~~ 0*esm_na
+
+  # Drift: "Y ~ X" = effect of X on the rate of change of Y
+  ssit ~ ssit_ssit*ssit + ssit_na*na
+  na  ~ na_ssit*ssit  + na_na*na
+
+  # Person-varying drift effects
+  ssit_ssit ~~ ssit_ssit
+  ssit_na  ~~ ssit_na
+  na_ssit  ~~ na_ssit
+  na_na   ~~ na_na
+
+  # zna moderates each drift effect
+  ssit_ssit ~ zdis
+  ssit_na  ~ zdis
+  na_ssit  ~ zdis
+  na_na   ~ zdis
+
+  # Person-varying diffusion (noise) SDs; noise covariance free, not varying
+  diff_ssit ~~ diff_ssit
+  diff_na  ~~ diff_na
+
+  # Indicator intercepts: person-varying by default; zna predicts them
+  mm_esm25   ~ zdis
+  mm_esm_na ~ zdis
+
+  # Initial means fixed at 0 (levels carried by the intercepts)
+  T0m_ssit ~ 0*1
+  T0m_na  ~ 0*1
+',
+  type = "ct", id = "id", time = "time_hour",
+  manifestNames = c("esm25", "esm_na"),
+  latentNames   = c("ssit", "na"),
+  TIpredNames   = "zdis", tipredDefault = FALSE,
+  manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
+  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+                      1/6, 1),    # esm_na: mean of 3, steps of 1/3 -> halfwidth 1/6
+                    2, 2, byrow = TRUE)
+)
+
+# Check: 8 random effects; zna on 4 drifts + 2 intercepts; diagonal MANIFESTVAR
+ssit_na_me_mod$pars %>%
+  filter(!is.na(param)) %>%
+  distinct(param, .keep_all = TRUE) %>%
+  select(matrix, row, col, param, indvarying, starts_with("zdis"))
+```
+
+```{r}
+#| eval: false
+ssit_na_me_op <- ctFit(
+  data, 
+  ssit_na_me_mod, 
+  priors = TRUE,
+  cores = 10)
+
+summary(ssit_na_me_op)   # should show no "not identified" warning
+
+# 2. Sample for reportable intervals
+ssit_na_me_samp <- ctFitUncertainty(
+  ssit_na_me_op, 
+  method = "sample",
+  cores = 10,
+  control = list(
+    chains = 4, 
+    maxDraws = 40000, 
+    minESS = 200,
+    rhatTarget = 1.01,
+    target_accept = 0.95,
+    processes = T,
+    seed = 2026))
+
+saveRDS(ssit_na_me_samp, "model_objects/ssit_na_me_samp.rds")
+ntfy::ntfy_send("done running")
+```
+
+
+```{r}
+ctDiscretePars(
+  ssit_na_me_samp,
+  standarnae = T,
+  plot = T
+)
+```

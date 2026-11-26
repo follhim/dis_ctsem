@@ -119,7 +119,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#negative-affect" id="toc-negative-affect" class="nav-link" data-scroll-target="#negative-affect">Negative Affect</a></li>
   <li><a href="#disorganized-experiences" id="toc-disorganized-experiences" class="nav-link" data-scroll-target="#disorganized-experiences">Disorganized Experiences</a></li>
+  <li><a href="#stressful-situation" id="toc-stressful-situation" class="nav-link" data-scroll-target="#stressful-situation">Stressful Situation</a></li>
   </ul></li>
+  </ul></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
+  <ul>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#model-1-stressful-situations-and-disorganized-experiences-ssit-dis" id="toc-model-1-stressful-situations-and-disorganized-experiences-ssit-dis" class="nav-link" data-scroll-target="#model-1-stressful-situations-and-disorganized-experiences-ssit-dis">Model 1: Stressful Situations and Disorganized Experiences (SSIT-DIS)</a>
+  <ul>
+  <li><a href="#model-specification" id="toc-model-specification" class="nav-link" data-scroll-target="#model-specification">Model Specification</a></li>
+  <li><a href="#model-estimation" id="toc-model-estimation" class="nav-link" data-scroll-target="#model-estimation">Model Estimation</a></li>
+  <li><a href="#load-model-objects" id="toc-load-model-objects" class="nav-link" data-scroll-target="#load-model-objects">Load Model Objects</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul>
+  <li><a href="#initial-optimised-model" id="toc-initial-optimised-model" class="nav-link" data-scroll-target="#initial-optimised-model">Initial Optimised Model</a></li>
+  <li><a href="#model-reduction-ctmodelimprove" id="toc-model-reduction-ctmodelimprove" class="nav-link" data-scroll-target="#model-reduction-ctmodelimprove">Model Reduction (<code>ctModelImprove</code>)</a></li>
+  <li><a href="#final-model-sampled" id="toc-final-model-sampled" class="nav-link" data-scroll-target="#final-model-sampled">Final Model (Sampled)</a></li>
+  </ul></li>
+  <li><a href="#discrete-time-effects" id="toc-discrete-time-effects" class="nav-link" data-scroll-target="#discrete-time-effects">Discrete-Time Effects</a>
+  <ul>
+  <li><a href="#all-effects" id="toc-all-effects" class="nav-link" data-scroll-target="#all-effects">All Effects</a></li>
+  <li><a href="#autoregressive-effects" id="toc-autoregressive-effects" class="nav-link" data-scroll-target="#autoregressive-effects">Autoregressive Effects</a></li>
+  <li><a href="#cross-lagged-effects" id="toc-cross-lagged-effects" class="nav-link" data-scroll-target="#cross-lagged-effects">Cross-Lagged Effects</a></li>
+  <li><a href="#peak-effects" id="toc-peak-effects" class="nav-link" data-scroll-target="#peak-effects">Peak Effects</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#model-2-stressful-situations-and-negative-affect-ssit-na" id="toc-model-2-stressful-situations-and-negative-affect-ssit-na" class="nav-link" data-scroll-target="#model-2-stressful-situations-and-negative-affect-ssit-na">Model 2: Stressful Situations and Negative Affect (SSIT-NA)</a>
+  <ul>
+  <li><a href="#model-specification-1" id="toc-model-specification-1" class="nav-link" data-scroll-target="#model-specification-1">Model Specification</a></li>
+  <li><a href="#model-estimation-1" id="toc-model-estimation-1" class="nav-link" data-scroll-target="#model-estimation-1">Model Estimation</a></li>
+  <li><a href="#load-model-objects-1" id="toc-load-model-objects-1" class="nav-link" data-scroll-target="#load-model-objects-1">Load Model Objects</a></li>
+  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1">Results</a>
+  <ul>
+  <li><a href="#optimised-model" id="toc-optimised-model" class="nav-link" data-scroll-target="#optimised-model">Optimised Model</a></li>
+  <li><a href="#final-model-sampled-1" id="toc-final-model-sampled-1" class="nav-link" data-scroll-target="#final-model-sampled-1">Final Model (Sampled)</a></li>
+  </ul></li>
+  <li><a href="#discrete-time-effects-1" id="toc-discrete-time-effects-1" class="nav-link" data-scroll-target="#discrete-time-effects-1">Discrete-Time Effects</a>
+  <ul>
+  <li><a href="#all-effects-1" id="toc-all-effects-1" class="nav-link" data-scroll-target="#all-effects-1">All Effects</a></li>
+  <li><a href="#autoregressive-effects-1" id="toc-autoregressive-effects-1" class="nav-link" data-scroll-target="#autoregressive-effects-1">Autoregressive Effects</a></li>
+  <li><a href="#cross-lagged-effects-1" id="toc-cross-lagged-effects-1" class="nav-link" data-scroll-target="#cross-lagged-effects-1">Cross-Lagged Effects</a></li>
+  <li><a href="#peak-effects-1" id="toc-peak-effects-1" class="nav-link" data-scroll-target="#peak-effects-1">Peak Effects</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#comparing-the-two-models" id="toc-comparing-the-two-models" class="nav-link" data-scroll-target="#comparing-the-two-models">Comparing the Two Models</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -150,7 +193,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-packages" class="level2">
 <h2 class="anchored" data-anchor-id="load-packages">Load Packages</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, haven, ctsem)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># remotes::install_github('cdriveraus/ctsem', force = T)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ctJuliaInstall()</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, haven, ctsem, ntfy)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">NTFY_TOPIC =</span> <span class="st">"sj-models-x7k2q9"</span>)  <span class="co"># same topic you subscribed to in the phone app</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="import-raw-dataset" class="level2">
@@ -239,6 +285,40 @@ Note
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span> </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(time_day))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">time_day =</span> time_day <span class="sc">+</span> (<span class="fu">ave</span>(time_day, time_day, <span class="at">FUN =</span> seq_along) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">1440</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(id, time_day) <span class="sc">%&gt;%</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(zdis,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Stressful Situations</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        esm25,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Negative Affect</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        esm02, esm03, esm06,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Disorganized Experiences</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        esm04, esm07, esm10), as.numeric)) <span class="sc">%&gt;%</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(time_hour, <span class="at">.by_group =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">gap =</span> time_hour <span class="sc">-</span> <span class="fu">lag</span>(time_hour)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(gap) <span class="sc">|</span> gap <span class="sc">&gt;=</span> <span class="dv">5</span><span class="sc">/</span><span class="dv">60</span>) <span class="sc">%&gt;%</span>        <span class="co"># drop beeps &lt; 5 min after the previous one</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>gap) <span class="sc">%&gt;%</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(zdis, esm25, esm02, esm03, esm06, esm04, esm07, esm10),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                as.numeric)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="co"># sanity check: should be 0</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>data <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(id) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="at">min_gap =</span> <span class="fu">min</span>(<span class="fu">diff</span>(time_hour))) <span class="sc">%&gt;%</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(min_gap <span class="sc">&lt;</span> <span class="dv">5</span><span class="sc">/</span><span class="dv">60</span>) <span class="sc">%&gt;%</span> <span class="fu">nrow</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
 </section>
 </section>
 </section>
@@ -247,7 +327,7 @@ Note
 <section id="what-is-n" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-n">What is N?</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(data<span class="sc">$</span>id)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(data<span class="sc">$</span>id)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 203</code></pre>
 </div>
@@ -255,62 +335,38 @@ Note
 <section id="create-composite-variables" class="level3">
 <h3 class="anchored" data-anchor-id="create-composite-variables">Create Composite Variables</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">esm_na =</span> <span class="fu">rowMeans</span>(<span class="fu">across</span>(<span class="fu">c</span>(esm02, esm03, esm06)), <span class="at">na.rm =</span> F)) <span class="sc">%&gt;%</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mutate</span>(<span class="at">esm_dis =</span> <span class="fu">rowMeans</span>(<span class="fu">across</span>(<span class="fu">c</span>(esm04, esm07, esm10)), <span class="at">na.rm =</span> F))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">esm_na =</span> <span class="fu">rowMeans</span>(<span class="fu">across</span>(<span class="fu">c</span>(esm02, esm03, esm06)), <span class="at">na.rm =</span> F)) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mutate</span>(<span class="at">esm_dis =</span> <span class="fu">rowMeans</span>(<span class="fu">across</span>(<span class="fu">c</span>(esm04, esm07, esm10)), <span class="at">na.rm =</span> F))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </section>
 <section id="all-variables" class="level2">
 <h2 class="anchored" data-anchor-id="all-variables">All Variables</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>tidySEM<span class="sc">::</span><span class="fu">descriptives</span>(data) <span class="sc">%&gt;%</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, n, missing, unique, mean, sd, min, max, range, skew, kurt) <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">round</span>(.x, <span class="dv">2</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tidySEM<span class="sc">::</span><span class="fu">descriptives</span>(data) <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, n, missing, unique, mean, sd, min, max, range, skew, kurt) <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">round</span>(.x, <span class="dv">2</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-8039de60bb97a73170b8" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-8039de60bb97a73170b8">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18"],["id","day","beep","date","time","zdis","esm25","esm02","esm03","esm06","esm04","esm07","esm10","datetime","time_hour","time_day","esm_na","esm_dis"],[12723,12722,12723,12723,12723,12723,7726,7726,7726,7725,7726,7726,7726,12723,12723,12723,7725,7726],[0,0,0,0,0,0,0.39,0.39,0.39,0.39,0.39,0.39,0.39,0,0,0,0.39,0.39],[203,8,20,135,6242,24,7,7,7,7,7,7,7,11757,9901,9901,19,19],[2141.42,4.58,5.62,null,null,0.1,2.78,1.99,2.36,1.58,1.76,1.72,1.63,null,86.61,3.61,1.98,1.7],[72.09,2.25,34.33,null,null,1.07,1.95,1.49,1.75,1.2,1.41,1.35,1.27,null,53.8,2.24,1.16,1.2],[2001,1,1,null,null,-0.7,1,1,1,1,1,1,1,null,0,0,1,1],[2257,8,1008,null,null,3.65,7,7,7,7,7,7,7,null,178.43,7.43,7,7],[256,7,1007,null,null,4.35,6,6,6,6,6,6,6,null,178.43,7.43,6,6],[-0.28,-0.02,28.88,null,null,1.57,0.76,1.56,1.1,2.47,2,2.05,2.32,null,0,0,1.25,2.05],[2.05,1.79,838.78,null,null,4.47,2.33,4.69,3.09,9.06,6.32,6.6,7.97,null,1.77,1.77,4.18,6.99]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>name<\/th>\n      <th>n<\/th>\n      <th>missing<\/th>\n      <th>unique<\/th>\n      <th>mean<\/th>\n      <th>sd<\/th>\n      <th>min<\/th>\n      <th>max<\/th>\n      <th>range<\/th>\n      <th>skew<\/th>\n      <th>kurt<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8,9,10,11]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"name","targets":1},{"name":"n","targets":2},{"name":"missing","targets":3},{"name":"unique","targets":4},{"name":"mean","targets":5},{"name":"sd","targets":6},{"name":"min","targets":7},{"name":"max","targets":8},{"name":"range","targets":9},{"name":"skew","targets":10},{"name":"kurt","targets":11}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-56fe4cec29746316b601" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-56fe4cec29746316b601">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18"],["id","day","beep","date","time","zdis","esm25","esm02","esm03","esm06","esm04","esm07","esm10","datetime","time_hour","time_day","esm_na","esm_dis"],[12708,12707,12708,12708,12708,12708,7716,7716,7716,7715,7716,7716,7716,12708,12708,12708,7715,7716],[0,0,0,0,0,0,0.39,0.39,0.39,0.39,0.39,0.39,0.39,0,0,0,0.39,0.39],[203,8,20,135,6238,24,7,7,7,7,7,7,7,11745,9893,9893,19,19],[2141.41,4.58,5.62,null,null,0.1,2.78,1.99,2.36,1.58,1.76,1.72,1.63,null,86.61,3.61,1.98,1.7],[72.09999999999999,2.25,34.35,null,null,1.07,1.95,1.49,1.75,1.2,1.41,1.35,1.27,null,53.8,2.24,1.16,1.2],[2001,1,1,null,null,-0.7,1,1,1,1,1,1,1,null,0,0,1,1],[2257,8,1008,null,null,3.65,7,7,7,7,7,7,7,null,178.43,7.43,7,7],[256,7,1007,null,null,4.35,6,6,6,6,6,6,6,null,178.43,7.43,6,6],[-0.27,-0.02,28.86,null,null,1.57,0.76,1.56,1.1,2.47,2,2.05,2.32,null,0,0,1.25,2.05],[2.05,1.79,837.79,null,null,4.48,2.33,4.69,3.09,9.050000000000001,6.31,6.61,7.97,null,1.77,1.77,4.18,6.99]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>name<\/th>\n      <th>n<\/th>\n      <th>missing<\/th>\n      <th>unique<\/th>\n      <th>mean<\/th>\n      <th>sd<\/th>\n      <th>min<\/th>\n      <th>max<\/th>\n      <th>range<\/th>\n      <th>skew<\/th>\n      <th>kurt<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8,9,10,11]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"name","targets":1},{"name":"n","targets":2},{"name":"missing","targets":3},{"name":"unique","targets":4},{"name":"mean","targets":5},{"name":"sd","targets":6},{"name":"min","targets":7},{"name":"max","targets":8},{"name":"range","targets":9},{"name":"skew","targets":10},{"name":"kurt","targets":11}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
 </section>
 <section id="visualization" class="level1">
 <h1>Visualization</h1>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># cust function</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>bar_pct <span class="ot">&lt;-</span> <span class="cf">function</span>(data, var) {</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(data, <span class="fu">aes</span>({{ var }})) <span class="sc">+</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(count <span class="sc">/</span> <span class="fu">sum</span>(count) <span class="sc">*</span> <span class="dv">100</span>))) <span class="sc">+</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(count <span class="sc">/</span> <span class="fu">sum</span>(count) <span class="sc">*</span> <span class="dv">100</span>),</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                  <span class="at">label =</span> <span class="fu">after_stat</span>(<span class="fu">paste0</span>(<span class="fu">round</span>(count <span class="sc">/</span> <span class="fu">sum</span>(count) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>), <span class="st">"%"</span>))),</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">stat =</span> <span class="st">"count"</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Percent"</span>) <span class="sc">+</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>)))</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 <section id="composite-variables" class="level2">
 <h2 class="anchored" data-anchor-id="composite-variables">Composite Variables</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm_na) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm_dis)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 4998 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4998 rows containing non-finite outside the scale range
-(`stat_count()`).</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).</code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm_na) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm_dis)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -325,26 +381,10 @@ Removed 4997 rows containing non-finite outside the scale range
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm03) <span class="sc">+</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm06)) <span class="sc">+</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 4998 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4998 rows containing non-finite outside the scale range
-(`stat_count()`).</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -353,33 +393,1333 @@ Removed 4998 rows containing non-finite outside the scale range
 <section id="disorganized-experiences" class="level3">
 <h3 class="anchored" data-anchor-id="disorganized-experiences">Disorganized Experiences</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>(<span class="fu">bar_pct</span>(data, esm04) <span class="sc">+</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm07) <span class="sc">+</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm10)) <span class="sc">+</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).
-Removed 4997 rows containing non-finite outside the scale range
-(`stat_count()`).</code></pre>
-</div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>(<span class="fu">bar_pct</span>(data, esm04) <span class="sc">+</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm07) <span class="sc">+</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm10)) <span class="sc">+</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">ncol =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
+<section id="stressful-situation" class="level3">
+<h3 class="anchored" data-anchor-id="stressful-situation">Stressful Situation</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bar_pct</span>(data, esm25)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="analysis" class="level1">
+<h1>Analysis</h1>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctJuliaSetup</span>(<span class="at">threads =</span> <span class="dv">10</span>, <span class="at">force =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Helper functions used for both final models. Discrete-time effects are computed at the population mean, standardised, over intervals of 0–12 hours (<code>time_hour</code> is the time unit).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dt_times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="at">by =</span> <span class="fl">0.1</span>)   <span class="co"># time intervals (hours)</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>dt_nsamp <span class="ot">&lt;-</span> <span class="dv">1000</span>                   <span class="co"># posterior draws used for discrete-time curves</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ctModelImprove() returns a list with $fit; a plain fit passes through</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>get_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="cf">if</span> (<span class="fu">inherits</span>(x, <span class="st">"ctModelImprove"</span>)) x<span class="sc">$</span>fit <span class="cf">else</span> x</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Discrete-time coefficients (array of class ctDiscretePars)</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>get_discrete <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, <span class="at">times =</span> dt_times, <span class="at">nsamples =</span> dt_nsamp) {</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ctDiscretePars</span>(</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    fit,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">times       =</span> times,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">nsamples    =</span> nsamples,</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">standardise =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot        =</span> <span class="cn">FALSE</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Peak, time of peak, half-life, and area under each curve: median [95% CrI]</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>peak_table <span class="ot">&lt;-</span> <span class="cf">function</span>(dp) {</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>(dp) <span class="sc">%&gt;%</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">effect =</span> <span class="fu">paste0</span>(col, <span class="st">" → "</span>, row),</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">type   =</span> <span class="fu">if_else</span>(row <span class="sc">==</span> col, <span class="st">"Autoregressive"</span>, <span class="st">"Cross-lagged"</span>),</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">value  =</span> <span class="fu">sprintf</span>(<span class="st">"%.3f [%.3f, %.3f]"</span>, <span class="st">`</span><span class="at">50%</span><span class="st">`</span>, <span class="st">`</span><span class="at">2.5%</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5%</span><span class="st">`</span>)</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(type, effect, quantity, value, beyond) <span class="sc">%&gt;%</span></span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(type, effect) <span class="sc">%&gt;%</span></span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> beyond[quantity <span class="sc">==</span> <span class="st">"halftime"</span>]) <span class="sc">%&gt;%</span></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>beyond) <span class="sc">%&gt;%</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> quantity, <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(halftime_beyond, <span class="at">.after =</span> halftime) <span class="sc">%&gt;%</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> scales<span class="sc">::</span><span class="fu">percent</span>(halftime_beyond, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(type, effect) <span class="sc">%&gt;%</span></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect type</span><span class="st">`</span>            <span class="ot">=</span> type,</span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect (from → to)</span><span class="st">`</span> <span class="ot">=</span> effect,</span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak</span><span class="st">`</span>                   <span class="ot">=</span> peak,</span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak time (h)</span><span class="st">`</span>          <span class="ot">=</span> peaktime,</span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Half-life (h)</span><span class="st">`</span>          <span class="ot">=</span> halftime,</span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">% draws not halved</span><span class="st">`</span>     <span class="ot">=</span> halftime_beyond,</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Area (0–12 h)</span><span class="st">`</span>     <span class="ot">=</span> area</span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Reading the peak table.</strong> <code>Peak</code> is the standardised coefficient of largest magnitude across intervals; <code>Peak time</code> is the interval (hours) where it occurs; <code>Half-life</code> is when the effect falls to half its peak (<code>% draws not halved</code> = share of draws where that doesn’t happen within 12 h); <code>Area</code> is the cumulative effect across 0–12 h. Values are posterior medians [95% CrI].</p>
+</div>
+</div>
+</section>
+<section id="model-1-stressful-situations-and-disorganized-experiences-ssit-dis" class="level2">
+<h2 class="anchored" data-anchor-id="model-1-stressful-situations-and-disorganized-experiences-ssit-dis">Model 1: Stressful Situations and Disorganized Experiences (SSIT-DIS)</h2>
+<section id="model-specification" class="level3">
+<h3 class="anchored" data-anchor-id="model-specification">Model Specification</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_mod <span class="ot">&lt;-</span> <span class="fu">ctModelLavaan</span>(<span class="st">'</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="st">  # Measurement: one censored indicator per process (loading fixed to 1)</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit =~ esm25</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="st">  dis  =~ esm_dis</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="st">  esm25  ~~ 0*esm25</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="st">  esm_dis ~~ 0*esm_dis</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="st">  # Drift: "Y ~ X" = effect of X on the rate of change of Y</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit ~ ssit_ssit*ssit + ssit_dis*dis</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="st">  dis  ~ dis_ssit*ssit  + dis_dis*dis</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="st">  # Person-varying drift effects</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_ssit ~~ ssit_ssit</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_dis  ~~ ssit_dis</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="st">  dis_ssit  ~~ dis_ssit</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a><span class="st">  dis_dis   ~~ dis_dis</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="st">  # zdis moderates each drift effect</span></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_ssit ~ zdis</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_dis  ~ zdis</span></span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a><span class="st">  dis_ssit  ~ zdis</span></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a><span class="st">  dis_dis   ~ zdis</span></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a><span class="st">  # Person-varying diffusion (noise) SDs; noise covariance free, not varying</span></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a><span class="st">  diff_ssit ~~ diff_ssit</span></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="st">  diff_dis  ~~ diff_dis</span></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a><span class="st">  # Indicator intercepts: person-varying by default; zdis predicts them</span></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a><span class="st">  mm_esm25   ~ zdis</span></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a><span class="st">  mm_esm_dis ~ zdis</span></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a><span class="st">  # Initial means fixed at 0 (levels carried by the intercepts)</span></span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a><span class="st">  T0m_ssit ~ 0*1</span></span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a><span class="st">  T0m_dis  ~ 0*1</span></span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a><span class="st">'</span>,</span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"ct"</span>, <span class="at">id =</span> <span class="st">"id"</span>, <span class="at">time =</span> <span class="st">"time_hour"</span>,</span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">manifestNames =</span> <span class="fu">c</span>(<span class="st">"esm25"</span>, <span class="st">"esm_dis"</span>),</span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">latentNames   =</span> <span class="fu">c</span>(<span class="st">"ssit"</span>, <span class="st">"dis"</span>),</span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">TIpredNames   =</span> <span class="st">"zdis"</span>, <span class="at">tipredDefault =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">manifesttype  =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>), <span class="at">censormin =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">censormax =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">7</span>),</span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">RESPONSE =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>,     <span class="co"># esm25: single item, steps of 1   -&gt; halfwidth 1/2</span></span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a>                      <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span>),    <span class="co"># esm_dis: mean of 3, steps of 1/3 -&gt; halfwidth 1/6</span></span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>                    <span class="dv">2</span>, <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Check: 8 random effects; zdis on 4 drifts + 2 intercepts; diagonal MANIFESTVAR</span></span>
+<span id="cb26-47"><a href="#cb26-47" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_mod<span class="sc">$</span>pars <span class="sc">%&gt;%</span></span>
+<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(param)) <span class="sc">%&gt;%</span></span>
+<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(param, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix, row, col, param, indvarying, <span class="fu">starts_with</span>(<span class="st">"zdis"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          matrix row col          param indvarying zdis_effect
+1          DRIFT   1   1      ssit_ssit       TRUE        TRUE
+2          DRIFT   1   2       ssit_dis       TRUE        TRUE
+3          DRIFT   2   1       dis_ssit       TRUE        TRUE
+4          DRIFT   2   2        dis_dis       TRUE        TRUE
+5      DIFFUSION   1   1      diff_ssit       TRUE       FALSE
+6      DIFFUSION   2   1  diff_dis_ssit      FALSE       FALSE
+7      DIFFUSION   2   2       diff_dis       TRUE       FALSE
+8  MANIFESTMEANS   1   1       mm_esm25       TRUE        TRUE
+9  MANIFESTMEANS   2   1     mm_esm_dis       TRUE        TRUE
+10         T0VAR   1   1     T0var_ssit      FALSE       FALSE
+11         T0VAR   2   1 T0var_dis_ssit      FALSE       FALSE
+12         T0VAR   2   2      T0var_dis      FALSE       FALSE</code></pre>
+</div>
+</div>
+</section>
+<section id="model-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="model-estimation">Model Estimation</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Not run when rendering. Fitted objects are saved to <code>model_objects/</code> and read in below.</p>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Optimise</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_op <span class="ot">&lt;-</span> <span class="fu">ctFit</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  data,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  ssit_dis_me_mod,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">priors =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">10</span>)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(ssit_dis_me_op, <span class="st">"model_objects/ssit_dis_me_op.rds"</span>)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Reduce (drop unsupported parameters)</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_op_imp <span class="ot">&lt;-</span> <span class="fu">ctModelImprove</span>(ssit_dis_me_op, <span class="at">reduceOnly =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(ssit_dis_me_op_imp, <span class="st">"model_objects/ssit_dis_me_op_imp.rds"</span>)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Sample for reportable intervals</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_samp <span class="ot">&lt;-</span> <span class="fu">ctFitUncertainty</span>(</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  ssit_dis_me_op_imp<span class="sc">$</span>fit,</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"sample"</span>,</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">10</span>,</span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(</span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">chains =</span> <span class="dv">4</span>,</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxDraws =</span> <span class="dv">40000</span>,</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">minESS =</span> <span class="dv">200</span>,</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">rhatTarget =</span> <span class="fl">1.01</span>,</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">processes =</span> T,</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">2026</span>))</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(ssit_dis_me_samp, <span class="st">"model_objects/ssit_dis_me_samp.rds"</span>)</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>ntfy<span class="sc">::</span><span class="fu">ntfy_send</span>(<span class="st">"done running"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="load-model-objects" class="level3">
+<h3 class="anchored" data-anchor-id="load-model-objects">Load Model Objects</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_op      <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"model_objects/ssit_dis_me_op.rds"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_op_imp  <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"model_objects/ssit_dis_me_op_imp.rds"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_samp    <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"model_objects/ssit_dis_me_samp.rds"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
+<section id="initial-optimised-model" class="level4">
+<h4 class="anchored" data-anchor-id="initial-optimised-model">Initial Optimised Model</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ssit_dis_me_op)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Standardised residual covariance
+--------------------------------
+        esm25 esm_dis
+esm25   0.588   0.168
+esm_dis 0.168   0.462
+Note: on each subject's random effects estimated from their whole record, so
+      these are smoothed rather than filtered residuals
+
+Random-effects correlations
+---------------------------
+                        mean    sd   2.5%    50%  97.5%   mode      z
+ssit_dis__ssit_ssit   -0.377 0.164 -0.661 -0.388 -0.045 -0.387 -2.294
+dis_ssit__ssit_ssit   -0.071 0.297 -0.583 -0.079  0.550 -0.114 -0.238
+dis_dis__ssit_ssit     0.025 0.248 -0.474  0.028  0.492  0.026  0.101
+diff_ssit__ssit_ssit  -0.336 0.131 -0.573 -0.343 -0.062 -0.357 -2.556
+diff_dis__ssit_ssit   -0.129 0.181 -0.477 -0.133  0.253 -0.156 -0.712
+mm_esm25__ssit_ssit   -0.100 0.163 -0.403 -0.097  0.209 -0.081 -0.614
+mm_esm_dis__ssit_ssit -0.298 0.150 -0.558 -0.311  0.029 -0.321 -1.981
+dis_ssit__ssit_dis     0.395 0.295 -0.264  0.438  0.840  0.558  1.341
+dis_dis__ssit_dis     -0.043 0.260 -0.541 -0.046  0.456 -0.066 -0.164
+diff_ssit__ssit_dis    0.535 0.156  0.164  0.556  0.774  0.589  3.439
+diff_dis__ssit_dis     0.450 0.208 -0.013  0.482  0.761  0.524  2.157
+mm_esm25__ssit_dis    -0.542 0.191 -0.830 -0.572 -0.110 -0.615 -2.833
+mm_esm_dis__ssit_dis  -0.213 0.193 -0.573 -0.218  0.168 -0.235 -1.101
+dis_dis__dis_ssit     -0.448 0.219 -0.792 -0.473  0.064 -0.498 -2.041
+diff_ssit__dis_ssit    0.018 0.220 -0.423  0.023  0.417  0.017  0.082
+diff_dis__dis_ssit     0.423 0.216 -0.067  0.456  0.758  0.480  1.961
+mm_esm25__dis_ssit    -0.111 0.242 -0.576 -0.119  0.365 -0.140 -0.457
+mm_esm_dis__dis_ssit  -0.062 0.230 -0.510 -0.059  0.395 -0.082 -0.271
+diff_ssit__dis_dis     0.013 0.196 -0.344  0.013  0.378  0.014  0.067
+diff_dis__dis_dis     -0.443 0.139 -0.679 -0.459 -0.150 -0.450 -3.188
+mm_esm25__dis_dis      0.136 0.193 -0.263  0.132  0.503  0.155  0.702
+mm_esm_dis__dis_dis    0.102 0.182 -0.272  0.104  0.454  0.129  0.561
+diff_dis__diff_ssit    0.514 0.135  0.209  0.526  0.733  0.556  3.796
+mm_esm25__diff_ssit   -0.537 0.098 -0.688 -0.549 -0.308 -0.563 -5.498
+mm_esm_dis__diff_ssit -0.278 0.113 -0.487 -0.282 -0.022 -0.291 -2.463
+mm_esm25__diff_dis    -0.325 0.140 -0.575 -0.339 -0.026 -0.349 -2.325
+mm_esm_dis__diff_dis  -0.342 0.126 -0.558 -0.348 -0.052 -0.357 -2.707
+mm_esm_dis__mm_esm25   0.628 0.069  0.464  0.635  0.746  0.641  9.075
+
+Note: These reflect correlations between the raw / unconstrained parameters.
+------------------------------------------------------------------------
+
+Time-independent predictor effects
+----------------------------------
+                      mean    sd   2.5%    50% 97.5%   mode      z
+tip_zdis_ssit_ssit  -0.001 0.043 -0.084 -0.002 0.088 -0.001 -0.024
+tip_zdis_ssit_dis    0.006 0.052 -0.095  0.004 0.109  0.006  0.113
+tip_zdis_dis_ssit    0.005 0.018 -0.031  0.005 0.041  0.004  0.257
+tip_zdis_dis_dis     0.071 0.050 -0.022  0.069 0.174  0.071  1.411
+tip_zdis_mm_esm25    0.588 0.143  0.309  0.589 0.859  0.591  4.123
+tip_zdis_mm_esm_dis  0.592 0.102  0.391  0.592 0.792  0.586  5.796
+
+Note: Approximate (linearised) effects on the transformed parameters.
+------------------------------------------------------------------------
+
+System Matrices
+---------------
+             matrix row col   Mean    sd   2.5%    50%  97.5%   mode
+2           T0MEANS   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+3           T0MEANS   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+4            LAMBDA   1   1  1.000 0.000  1.000  1.000  1.000  1.000
+5            LAMBDA   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+6            LAMBDA   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+7            LAMBDA   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+8             DRIFT   1   1 -0.817 0.068 -0.950 -0.817 -0.690 -0.820
+9             DRIFT   1   2  0.245 0.127 -0.014  0.245  0.479  0.249
+10            DRIFT   2   1  0.125 0.044  0.039  0.125  0.214  0.126
+11            DRIFT   2   2 -0.983 0.112 -1.214 -0.976 -0.780 -0.983
+16    MANIFESTMEANS   1   1  1.708 0.184  1.341  1.710  2.059  1.715
+17    MANIFESTMEANS   2   1  0.540 0.127  0.295  0.539  0.796  0.546
+18             CINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+19             CINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+24         asymCINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+25         asymCINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+26 asymDIFFUSIONcov   1   1  5.828 0.464  5.017  5.799  6.833  5.789
+27 asymDIFFUSIONcov   1   2  1.497 0.157  1.222  1.493  1.819  1.492
+28 asymDIFFUSIONcov   2   1  1.497 0.157  1.222  1.493  1.819  1.492
+29 asymDIFFUSIONcov   2   2  1.828 0.144  1.566  1.830  2.110  1.815
+30     DIFFUSIONcov   1   1  8.760 0.794  7.391  8.730 10.469  8.746
+31     DIFFUSIONcov   1   2  1.515 0.252  1.049  1.510  2.030  1.509
+32     DIFFUSIONcov   2   1  1.515 0.252  1.049  1.510  2.030  1.509
+33     DIFFUSIONcov   2   2  3.209 0.363  2.518  3.201  3.938  3.193
+34      MANIFESTcov   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+35      MANIFESTcov   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+36      MANIFESTcov   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+37      MANIFESTcov   2   2  0.000 0.000  0.000  0.000  0.000  0.000
+38            T0cov   1   1  4.495 0.730  3.217  4.428  6.217  4.468
+39            T0cov   1   2  2.013 0.491  1.137  1.985  3.027  2.013
+40            T0cov   2   1  2.013 0.491  1.137  1.985  3.027  2.013
+41            T0cov   2   2  3.205 0.511  2.315  3.167  4.333  3.157
+42         RESPONSE   1   1  0.500 0.000  0.500  0.500  0.500  0.500
+43         RESPONSE   1   2  1.000 0.000  1.000  1.000  1.000  1.000
+44         RESPONSE   2   1  0.167 0.000  0.167  0.167  0.167  0.167
+45         RESPONSE   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+46          dtDRIFT   1   1  0.449 0.029  0.395  0.449  0.505  0.447
+47          dtDRIFT   1   2  0.100 0.051 -0.006  0.101  0.193  0.102
+48          dtDRIFT   2   1  0.051 0.017  0.016  0.051  0.083  0.051
+49          dtDRIFT   2   2  0.382 0.041  0.303  0.383  0.462  0.380
+52            T0cor   2   1  0.529 0.088  0.351  0.535  0.681  0.536
+56     DIFFUSIONcor   2   1  0.286 0.042  0.205  0.288  0.367  0.286
+60      MANIFESTcor   2   1    NaN    NA     NA     NA     NA    NaN
+64 asymDIFFUSIONcor   2   1  0.458 0.027  0.404  0.459  0.506  0.460
+
+Random-effects standard deviations
+----------------------------------
+            mean    sd  2.5%   50% 97.5%  mode
+ssit_ssit  0.508 0.093 0.346 0.502 0.700 0.501
+ssit_dis   0.385 0.083 0.236 0.380 0.568 0.381
+dis_ssit   0.110 0.028 0.065 0.106 0.174 0.107
+dis_dis    0.568 0.120 0.354 0.559 0.814 0.561
+diff_ssit  1.496 0.155 1.227 1.492 1.822 1.492
+diff_dis   0.929 0.123 0.717 0.921 1.195 0.922
+mm_esm25   2.395 0.153 2.098 2.387 2.704 2.383
+mm_esm_dis 1.592 0.103 1.390 1.587 1.810 1.583
+
+Fixed-effects / Population means
+--------------------------------
+                 mean    sd   2.5%    50%  97.5%   mode
+ssit_ssit      -0.817 0.068 -0.950 -0.817 -0.690 -0.820
+ssit_dis        0.245 0.127 -0.014  0.245  0.479  0.249
+dis_ssit        0.125 0.044  0.039  0.125  0.214  0.126
+dis_dis        -0.983 0.112 -1.214 -0.976 -0.780 -0.983
+diff_ssit       2.957 0.134  2.719  2.955  3.236  2.957
+diff_dis_ssit   0.295 0.046  0.208  0.296  0.385  0.294
+diff_dis        1.789 0.101  1.587  1.789  1.984  1.787
+mm_esm25        1.708 0.184  1.341  1.710  2.059  1.715
+mm_esm_dis      0.540 0.127  0.295  0.539  0.796  0.546
+T0var_ssit      2.113 0.170  1.793  2.104  2.493  2.114
+T0var_dis_ssit  0.596 0.123  0.367  0.597  0.832  0.599
+T0var_dis       1.785 0.142  1.522  1.780  2.082  1.777
+
+Note: Population values on the transformed scale. Off-diagonal covariance
+      parameters (diff_dis_ssit, T0var_dis_ssit) are not correlations; T0cor,
+      DIFFUSIONcor under System Matrices, or ctSummaryMatrices(), give the
+      correlations. With three or more variables an estimate near 0 does not
+      show a correlation near 0. mode is the fit's estimate, the other columns
+      its posterior draws.
+------------------------------------------------------------------------
+Log posterior: -21111.72
+Log likelihood: -21057.96
+
+Note: The log likelihood is Laplace's (-21085.799) plus its error, integrated
+      by the random-effects check: se 0.81 by draws.
+------------------------------------------------------------------------
+Number of parameters: 54
+AIC: 42223.91
+
+Convergence: Predicted objective still available at this estimate: 2.15e-07
+             (joint displacement 0.000656 in the information metric). Status:
+             certified. Exact value: fit$uncertainty$certification$gap.
+------------------------------------------------------------------------
+Uncertainty draws: 1000
+
+Note: Julia backend; intervals from ctFitUncertainty(method = 'hessian') draws
+      pushed through the transforms. Intervals are from the curvature at the
+      estimate, and the posterior departs from that normal in 32 directions
+      (the interval check, fit$uncertainty$details$normalcheck):
+      ctFitUncertainty(fit, 'sample') samples it for intervals to report.
+------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+<section id="model-reduction-ctmodelimprove" class="level4">
+<h4 class="anchored" data-anchor-id="model-reduction-ctmodelimprove">Model Reduction (<code>ctModelImprove</code>)</h4>
+<p>What was reduced or removed:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_me_op_imp</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Model improvement: stopped because nothing to reduce
+Log likelihood -21057.96 -&gt; -21057.96 (54 -&gt; 54 parameters)</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">get_fit</span>(ssit_dis_me_op_imp))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Standardised residual covariance
+--------------------------------
+        esm25 esm_dis
+esm25   0.588   0.168
+esm_dis 0.168   0.462
+Note: on each subject's random effects estimated from their whole record, so
+      these are smoothed rather than filtered residuals
+
+Random-effects correlations
+---------------------------
+                        mean    sd   2.5%    50%  97.5%   mode      z
+ssit_dis__ssit_ssit   -0.377 0.164 -0.661 -0.388 -0.045 -0.387 -2.294
+dis_ssit__ssit_ssit   -0.071 0.297 -0.583 -0.079  0.550 -0.114 -0.238
+dis_dis__ssit_ssit     0.025 0.248 -0.474  0.028  0.492  0.026  0.101
+diff_ssit__ssit_ssit  -0.336 0.131 -0.573 -0.343 -0.062 -0.357 -2.556
+diff_dis__ssit_ssit   -0.129 0.181 -0.477 -0.133  0.253 -0.156 -0.712
+mm_esm25__ssit_ssit   -0.100 0.163 -0.403 -0.097  0.209 -0.081 -0.614
+mm_esm_dis__ssit_ssit -0.298 0.150 -0.558 -0.311  0.029 -0.321 -1.981
+dis_ssit__ssit_dis     0.395 0.295 -0.264  0.438  0.840  0.558  1.341
+dis_dis__ssit_dis     -0.043 0.260 -0.541 -0.046  0.456 -0.066 -0.164
+diff_ssit__ssit_dis    0.535 0.156  0.164  0.556  0.774  0.589  3.439
+diff_dis__ssit_dis     0.450 0.208 -0.013  0.482  0.761  0.524  2.157
+mm_esm25__ssit_dis    -0.542 0.191 -0.830 -0.572 -0.110 -0.615 -2.833
+mm_esm_dis__ssit_dis  -0.213 0.193 -0.573 -0.218  0.168 -0.235 -1.101
+dis_dis__dis_ssit     -0.448 0.219 -0.792 -0.473  0.064 -0.498 -2.041
+diff_ssit__dis_ssit    0.018 0.220 -0.423  0.023  0.417  0.017  0.082
+diff_dis__dis_ssit     0.423 0.216 -0.067  0.456  0.758  0.480  1.961
+mm_esm25__dis_ssit    -0.111 0.242 -0.576 -0.119  0.365 -0.140 -0.457
+mm_esm_dis__dis_ssit  -0.062 0.230 -0.510 -0.059  0.395 -0.082 -0.271
+diff_ssit__dis_dis     0.013 0.196 -0.344  0.013  0.378  0.014  0.067
+diff_dis__dis_dis     -0.443 0.139 -0.679 -0.459 -0.150 -0.450 -3.188
+mm_esm25__dis_dis      0.136 0.193 -0.263  0.132  0.503  0.155  0.702
+mm_esm_dis__dis_dis    0.102 0.182 -0.272  0.104  0.454  0.129  0.561
+diff_dis__diff_ssit    0.514 0.135  0.209  0.526  0.733  0.556  3.796
+mm_esm25__diff_ssit   -0.537 0.098 -0.688 -0.549 -0.308 -0.563 -5.498
+mm_esm_dis__diff_ssit -0.278 0.113 -0.487 -0.282 -0.022 -0.291 -2.463
+mm_esm25__diff_dis    -0.325 0.140 -0.575 -0.339 -0.026 -0.349 -2.325
+mm_esm_dis__diff_dis  -0.342 0.126 -0.558 -0.348 -0.052 -0.357 -2.707
+mm_esm_dis__mm_esm25   0.628 0.069  0.464  0.635  0.746  0.641  9.075
+
+Note: These reflect correlations between the raw / unconstrained parameters.
+------------------------------------------------------------------------
+
+Time-independent predictor effects
+----------------------------------
+                      mean    sd   2.5%    50% 97.5%   mode      z
+tip_zdis_ssit_ssit  -0.001 0.043 -0.084 -0.002 0.088 -0.001 -0.024
+tip_zdis_ssit_dis    0.006 0.052 -0.095  0.004 0.109  0.006  0.113
+tip_zdis_dis_ssit    0.005 0.018 -0.031  0.005 0.041  0.004  0.257
+tip_zdis_dis_dis     0.071 0.050 -0.022  0.069 0.174  0.071  1.411
+tip_zdis_mm_esm25    0.588 0.143  0.309  0.589 0.859  0.591  4.123
+tip_zdis_mm_esm_dis  0.592 0.102  0.391  0.592 0.792  0.586  5.796
+
+Note: Approximate (linearised) effects on the transformed parameters.
+------------------------------------------------------------------------
+
+System Matrices
+---------------
+             matrix row col   Mean    sd   2.5%    50%  97.5%   mode
+2           T0MEANS   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+3           T0MEANS   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+4            LAMBDA   1   1  1.000 0.000  1.000  1.000  1.000  1.000
+5            LAMBDA   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+6            LAMBDA   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+7            LAMBDA   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+8             DRIFT   1   1 -0.817 0.068 -0.950 -0.817 -0.690 -0.820
+9             DRIFT   1   2  0.245 0.127 -0.014  0.245  0.479  0.249
+10            DRIFT   2   1  0.125 0.044  0.039  0.125  0.214  0.126
+11            DRIFT   2   2 -0.983 0.112 -1.214 -0.976 -0.780 -0.983
+16    MANIFESTMEANS   1   1  1.708 0.184  1.341  1.710  2.059  1.715
+17    MANIFESTMEANS   2   1  0.540 0.127  0.295  0.539  0.796  0.546
+18             CINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+19             CINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+24         asymCINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+25         asymCINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+26 asymDIFFUSIONcov   1   1  5.828 0.464  5.017  5.799  6.833  5.789
+27 asymDIFFUSIONcov   1   2  1.497 0.157  1.222  1.493  1.819  1.492
+28 asymDIFFUSIONcov   2   1  1.497 0.157  1.222  1.493  1.819  1.492
+29 asymDIFFUSIONcov   2   2  1.828 0.144  1.566  1.830  2.110  1.815
+30     DIFFUSIONcov   1   1  8.760 0.794  7.391  8.730 10.469  8.746
+31     DIFFUSIONcov   1   2  1.515 0.252  1.049  1.510  2.030  1.509
+32     DIFFUSIONcov   2   1  1.515 0.252  1.049  1.510  2.030  1.509
+33     DIFFUSIONcov   2   2  3.209 0.363  2.518  3.201  3.938  3.193
+34      MANIFESTcov   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+35      MANIFESTcov   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+36      MANIFESTcov   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+37      MANIFESTcov   2   2  0.000 0.000  0.000  0.000  0.000  0.000
+38            T0cov   1   1  4.495 0.730  3.217  4.428  6.217  4.468
+39            T0cov   1   2  2.013 0.491  1.137  1.985  3.027  2.013
+40            T0cov   2   1  2.013 0.491  1.137  1.985  3.027  2.013
+41            T0cov   2   2  3.205 0.511  2.315  3.167  4.333  3.157
+42         RESPONSE   1   1  0.500 0.000  0.500  0.500  0.500  0.500
+43         RESPONSE   1   2  1.000 0.000  1.000  1.000  1.000  1.000
+44         RESPONSE   2   1  0.167 0.000  0.167  0.167  0.167  0.167
+45         RESPONSE   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+46          dtDRIFT   1   1  0.449 0.029  0.395  0.449  0.505  0.447
+47          dtDRIFT   1   2  0.100 0.051 -0.006  0.101  0.193  0.102
+48          dtDRIFT   2   1  0.051 0.017  0.016  0.051  0.083  0.051
+49          dtDRIFT   2   2  0.382 0.041  0.303  0.383  0.462  0.380
+52            T0cor   2   1  0.529 0.088  0.351  0.535  0.681  0.536
+56     DIFFUSIONcor   2   1  0.286 0.042  0.205  0.288  0.367  0.286
+60      MANIFESTcor   2   1    NaN    NA     NA     NA     NA    NaN
+64 asymDIFFUSIONcor   2   1  0.458 0.027  0.404  0.459  0.506  0.460
+
+Random-effects standard deviations
+----------------------------------
+            mean    sd  2.5%   50% 97.5%  mode
+ssit_ssit  0.508 0.093 0.346 0.502 0.700 0.501
+ssit_dis   0.385 0.083 0.236 0.380 0.568 0.381
+dis_ssit   0.110 0.028 0.065 0.106 0.174 0.107
+dis_dis    0.568 0.120 0.354 0.559 0.814 0.561
+diff_ssit  1.496 0.155 1.227 1.492 1.822 1.492
+diff_dis   0.929 0.123 0.717 0.921 1.195 0.922
+mm_esm25   2.395 0.153 2.098 2.387 2.704 2.383
+mm_esm_dis 1.592 0.103 1.390 1.587 1.810 1.583
+
+Fixed-effects / Population means
+--------------------------------
+                 mean    sd   2.5%    50%  97.5%   mode
+ssit_ssit      -0.817 0.068 -0.950 -0.817 -0.690 -0.820
+ssit_dis        0.245 0.127 -0.014  0.245  0.479  0.249
+dis_ssit        0.125 0.044  0.039  0.125  0.214  0.126
+dis_dis        -0.983 0.112 -1.214 -0.976 -0.780 -0.983
+diff_ssit       2.957 0.134  2.719  2.955  3.236  2.957
+diff_dis_ssit   0.295 0.046  0.208  0.296  0.385  0.294
+diff_dis        1.789 0.101  1.587  1.789  1.984  1.787
+mm_esm25        1.708 0.184  1.341  1.710  2.059  1.715
+mm_esm_dis      0.540 0.127  0.295  0.539  0.796  0.546
+T0var_ssit      2.113 0.170  1.793  2.104  2.493  2.114
+T0var_dis_ssit  0.596 0.123  0.367  0.597  0.832  0.599
+T0var_dis       1.785 0.142  1.522  1.780  2.082  1.777
+
+Note: Population values on the transformed scale. Off-diagonal covariance
+      parameters (diff_dis_ssit, T0var_dis_ssit) are not correlations; T0cor,
+      DIFFUSIONcor under System Matrices, or ctSummaryMatrices(), give the
+      correlations. With three or more variables an estimate near 0 does not
+      show a correlation near 0. mode is the fit's estimate, the other columns
+      its posterior draws.
+------------------------------------------------------------------------
+Log posterior: -21111.72
+Log likelihood: -21057.96
+
+Note: The log likelihood is Laplace's (-21085.799) plus its error, integrated
+      by the random-effects check: se 0.81 by draws.
+------------------------------------------------------------------------
+Number of parameters: 54
+AIC: 42223.91
+
+Convergence: Predicted objective still available at this estimate: 2.15e-07
+             (joint displacement 0.000656 in the information metric). Status:
+             certified. Exact value: fit$uncertainty$certification$gap.
+------------------------------------------------------------------------
+Uncertainty draws: 1000
+
+Note: Julia backend; intervals from ctFitUncertainty(method = 'hessian') draws
+      pushed through the transforms. Intervals are from the curvature at the
+      estimate, and the posterior departs from that normal in 32 directions
+      (the interval check, fit$uncertainty$details$normalcheck):
+      ctFitUncertainty(fit, 'sample') samples it for intervals to report.
+------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+<section id="final-model-sampled" class="level4">
+<h4 class="anchored" data-anchor-id="final-model-sampled">Final Model (Sampled)</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ssit_dis_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Sampling: 4 chains, 26315 draws (4562-7427 per chain). Worst R-hat 1.005
+          (tip_zdis_dis_dis), smallest n_eff 829 (mm_esm_dis__dis_ssit). 2
+          divergent transitions. 2 transitions stopped at the random-effect
+          correlation bound. The population covariance is about rank 6 of 8 in
+          the median draw. ctModelImprove(fit, reduceOnly = TRUE) refits it
+          with fewer shared dimensions and own variances (poprank, popunique),
+          and keeps the fewest the data allow. The chains have not converged,
+          so any estimate with an R-hat above 1.01 is not a posterior summary.
+          See fit$sample.
+------------------------------------------------------------------------
+
+Standardised residual covariance
+--------------------------------
+        esm25 esm_dis
+esm25   0.584   0.169
+esm_dis 0.169   0.460
+Note: at the posterior mean of the population parameters, with each subject's
+      random effects re-estimated from their whole record
+
+Random-effects correlations
+---------------------------
+                        mean    sd   2.5%    50%  97.5%     n_eff  Rhat      z
+ssit_dis__ssit_ssit   -0.356 0.185 -0.673 -0.372  0.050  2340.973 1.001 -1.922
+dis_ssit__ssit_ssit    0.072 0.291 -0.488  0.067  0.646  1994.273 1.000  0.249
+dis_dis__ssit_ssit    -0.101 0.196 -0.471 -0.105  0.282  3211.200 1.001 -0.516
+diff_ssit__ssit_ssit  -0.469 0.104 -0.654 -0.475 -0.247  4620.702 1.000 -4.487
+diff_dis__ssit_ssit   -0.055 0.164 -0.378 -0.055  0.267  3374.534 1.001 -0.336
+mm_esm25__ssit_ssit   -0.103 0.141 -0.372 -0.105  0.174  2499.623 1.001 -0.731
+mm_esm_dis__ssit_ssit -0.285 0.132 -0.535 -0.289 -0.021  2819.022 1.001 -2.158
+dis_ssit__ssit_dis     0.473 0.297 -0.222  0.525  0.896  2154.650 1.001  1.595
+dis_dis__ssit_dis     -0.067 0.263 -0.548 -0.076  0.456  1843.118 1.003 -0.255
+diff_ssit__ssit_dis    0.502 0.157  0.152  0.518  0.763  2518.709 1.001  3.197
+diff_dis__ssit_dis     0.432 0.205 -0.014  0.450  0.779  2056.234 1.003  2.111
+mm_esm25__ssit_dis    -0.549 0.175 -0.831 -0.569 -0.155  1392.272 1.001 -3.143
+mm_esm_dis__ssit_dis  -0.248 0.184 -0.576 -0.257  0.144  1433.431 1.002 -1.346
+dis_dis__dis_ssit     -0.522 0.229 -0.862 -0.557  0.005  1501.330 1.003 -2.276
+diff_ssit__dis_ssit    0.091 0.256 -0.448  0.103  0.551  1759.437 1.001  0.353
+diff_dis__dis_ssit     0.574 0.219  0.062  0.607  0.894  1203.245 1.004  2.616
+mm_esm25__dis_ssit    -0.283 0.246 -0.695 -0.306  0.261  1099.788 1.001 -1.150
+mm_esm_dis__dis_ssit  -0.221 0.239 -0.657 -0.233  0.274   828.507 1.002 -0.925
+diff_ssit__dis_dis    -0.008 0.169 -0.336 -0.007  0.322  3753.289 1.000 -0.045
+diff_dis__dis_dis     -0.598 0.103 -0.769 -0.607 -0.368  2386.393 1.001 -5.819
+mm_esm25__dis_dis      0.220 0.152 -0.093  0.226  0.498  3281.676 1.001  1.449
+mm_esm_dis__dis_dis    0.192 0.159 -0.124  0.194  0.492  2008.500 1.001  1.209
+diff_dis__diff_ssit    0.482 0.126  0.217  0.488  0.710  3640.861 1.001  3.822
+mm_esm25__diff_ssit   -0.481 0.093 -0.648 -0.486 -0.289  5353.483 1.001 -5.187
+mm_esm_dis__diff_ssit -0.229 0.105 -0.425 -0.233 -0.014  5629.957 1.001 -2.182
+mm_esm25__diff_dis    -0.371 0.112 -0.575 -0.376 -0.136  5475.793 1.001 -3.317
+mm_esm_dis__diff_dis  -0.375 0.111 -0.581 -0.380 -0.146  3404.362 1.001 -3.370
+mm_esm_dis__mm_esm25   0.629 0.053  0.517  0.632  0.725 13529.528 1.000 11.789
+
+Note: These reflect correlations between the raw / unconstrained parameters.
+------------------------------------------------------------------------
+
+Time-independent predictor effects
+----------------------------------
+                      mean    sd   2.5%    50% 97.5%     n_eff  Rhat      z
+tip_zdis_ssit_ssit   0.011 0.054 -0.094  0.011 0.119 10757.868 1.000  0.210
+tip_zdis_ssit_dis   -0.034 0.066 -0.162 -0.035 0.097  3303.313 1.003 -0.519
+tip_zdis_dis_ssit    0.016 0.025 -0.029  0.015 0.068  2784.190 1.001  0.664
+tip_zdis_dis_dis     0.124 0.088 -0.026  0.116 0.320  2212.838 1.005  1.411
+tip_zdis_mm_esm25    0.606 0.149  0.314  0.605 0.899 13477.962 1.001  4.060
+tip_zdis_mm_esm_dis  0.612 0.106  0.405  0.613 0.822  9987.209 1.001  5.791
+
+Note: Approximate (linearised) effects on the transformed parameters.
+------------------------------------------------------------------------
+
+System Matrices
+---------------
+             matrix row col   Mean    sd   2.5%    50%  97.5%
+2           T0MEANS   1   1  0.000 0.000  0.000  0.000  0.000
+3           T0MEANS   2   1  0.000 0.000  0.000  0.000  0.000
+4            LAMBDA   1   1  1.000 0.000  1.000  1.000  1.000
+5            LAMBDA   1   2  0.000 0.000  0.000  0.000  0.000
+6            LAMBDA   2   1  0.000 0.000  0.000  0.000  0.000
+7            LAMBDA   2   2  1.000 0.000  1.000  1.000  1.000
+8             DRIFT   1   1 -0.926 0.104 -1.154 -0.917 -0.750
+9             DRIFT   1   2  0.359 0.171  0.048  0.350  0.719
+10            DRIFT   2   1  0.144 0.064  0.033  0.139  0.283
+11            DRIFT   2   2 -1.238 0.256 -1.865 -1.194 -0.866
+16    MANIFESTMEANS   1   1  1.754 0.186  1.386  1.757  2.111
+17    MANIFESTMEANS   2   1  0.583 0.133  0.319  0.585  0.839
+18             CINT   1   1  0.000 0.000  0.000  0.000  0.000
+19             CINT   2   1  0.000 0.000  0.000  0.000  0.000
+24         asymCINT   1   1  0.000 0.000  0.000  0.000  0.000
+25         asymCINT   2   1  0.000 0.000  0.000  0.000  0.000
+26 asymDIFFUSIONcov   1   1  5.689 0.474  4.824  5.667  6.678
+27 asymDIFFUSIONcov   1   2  1.479 0.158  1.192  1.471  1.810
+28 asymDIFFUSIONcov   2   1  1.479 0.158  1.192  1.471  1.810
+29 asymDIFFUSIONcov   2   2  1.741 0.163  1.437  1.735  2.076
+30     DIFFUSIONcov   1   1  9.435 1.007  7.671  9.362 11.591
+31     DIFFUSIONcov   1   2  1.747 0.323  1.156  1.730  2.432
+32     DIFFUSIONcov   2   1  1.747 0.323  1.156  1.730  2.432
+33     DIFFUSIONcov   2   2  3.846 0.663  2.820  3.755  5.398
+34      MANIFESTcov   1   1  0.000 0.000  0.000  0.000  0.000
+35      MANIFESTcov   1   2  0.000 0.000  0.000  0.000  0.000
+36      MANIFESTcov   2   1  0.000 0.000  0.000  0.000  0.000
+37      MANIFESTcov   2   2  0.000 0.000  0.000  0.000  0.000
+38            T0cov   1   1  4.571 0.751  3.301  4.500  6.248
+39            T0cov   1   2  1.984 0.480  1.129  1.956  3.023
+40            T0cov   2   1  1.984 0.480  1.129  1.956  3.023
+41            T0cov   2   2  3.071 0.531  2.170  3.024  4.229
+42         RESPONSE   1   1  0.500 0.000  0.500  0.500  0.500
+43         RESPONSE   1   2  1.000 0.000  1.000  1.000  1.000
+44         RESPONSE   2   1  0.167 0.000  0.167  0.167  0.167
+45         RESPONSE   2   2  1.000 0.000  1.000  1.000  1.000
+46          dtDRIFT   1   1  0.407 0.039  0.326  0.409  0.479
+47          dtDRIFT   1   2  0.122 0.055  0.017  0.121  0.232
+48          dtDRIFT   2   1  0.049 0.019  0.012  0.048  0.087
+49          dtDRIFT   2   2  0.307 0.067  0.166  0.311  0.426
+52            T0cor   2   1  0.529 0.087  0.342  0.534  0.683
+56     DIFFUSIONcor   2   1  0.292 0.046  0.201  0.292  0.379
+60      MANIFESTcor   2   1    NaN    NA     NA     NA     NA
+64 asymDIFFUSIONcor   2   1  0.470 0.026  0.418  0.470  0.521
+
+Random-effects standard deviations
+----------------------------------
+            mean    sd  2.5%   50% 97.5%     n_eff  Rhat
+ssit_ssit  0.762 0.158 0.499 0.744 1.113  5400.986 1.001
+ssit_dis   0.500 0.132 0.269 0.491 0.787  2509.899 1.001
+dis_ssit   0.132 0.050 0.039 0.128 0.242  1766.920 1.002
+dis_dis    1.204 0.387 0.632 1.143 2.113  1188.149 1.004
+diff_ssit  1.753 0.207 1.394 1.737 2.205  6241.513 1.000
+diff_dis   1.277 0.235 0.906 1.248 1.827  1911.603 1.002
+mm_esm25   2.414 0.158 2.120 2.408 2.741 14258.959 1.000
+mm_esm_dis 1.609 0.112 1.403 1.604 1.843  6414.634 1.001
+
+Fixed-effects / Population means
+--------------------------------
+                 mean    sd   2.5%    50%  97.5%     n_eff  Rhat
+ssit_ssit      -0.926 0.104 -1.154 -0.917 -0.750  4704.074 1.001
+ssit_dis        0.359 0.171  0.048  0.350  0.719  1738.317 1.002
+dis_ssit        0.144 0.064  0.033  0.139  0.283  1713.716 1.002
+dis_dis        -1.238 0.256 -1.865 -1.194 -0.866  1426.951 1.003
+diff_ssit       3.067 0.163  2.770  3.060  3.405 10381.955 1.001
+diff_dis_ssit   0.301 0.050  0.203  0.301  0.399  3979.355 1.000
+diff_dis        1.954 0.165  1.679  1.938  2.323  1865.105 1.003
+mm_esm25        1.754 0.186  1.386  1.757  2.111 11491.650 1.000
+mm_esm_dis      0.583 0.133  0.319  0.585  0.839  7101.149 1.000
+T0var_ssit      2.131 0.174  1.817  2.121  2.500 16526.348 1.000
+T0var_dis_ssit  0.596 0.121  0.357  0.596  0.835 15566.526 1.000
+T0var_dis       1.746 0.150  1.473  1.739  2.056  3623.371 1.002
+
+Note: Population values on the transformed scale. Off-diagonal covariance
+      parameters (diff_dis_ssit, T0var_dis_ssit) are not correlations; T0cor,
+      DIFFUSIONcor under System Matrices, or ctSummaryMatrices(), give the
+      correlations. With three or more variables an estimate near 0 does not
+      show a correlation near 0.
+------------------------------------------------------------------------
+Number of parameters: 54
+Uncertainty draws: 26315
+
+Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
+      pushed through the transforms.
+------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="discrete-time-effects" class="level3">
+<h3 class="anchored" data-anchor-id="discrete-time-effects">Discrete-Time Effects</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_dp <span class="ot">&lt;-</span> <span class="fu">get_discrete</span>(ssit_dis_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="all-effects" class="level4">
+<h4 class="anchored" data-anchor-id="all-effects">All Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp) <span class="sc">+</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Standardised discrete-time effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="autoregressive-effects" class="level4">
+<h4 class="anchored" data-anchor-id="autoregressive-effects">Autoregressive Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"AR"</span>) <span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Autoregressive effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="cross-lagged-effects" class="level4">
+<h4 class="anchored" data-anchor-id="cross-lagged-effects">Cross-Lagged Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"CR"</span>) <span class="sc">+</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="peak-effects" class="level4">
+<h4 class="anchored" data-anchor-id="peak-effects">Peak Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_table</span>(ssit_dis_dp) <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-dfa85ad17c28f87e062c" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-dfa85ad17c28f87e062c">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["dis → dis","ssit → ssit","dis → ssit","ssit → dis"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.067 [0.008, 0.140]","0.087 [0.022, 0.161]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","1.000 [0.800, 1.200]","1.000 [0.800, 1.200]"],["0.587 [0.384, 0.795]","0.771 [0.612, 0.937]","2.622 [2.103, 3.126]","2.622 [2.103, 3.126]"],["0.0%","0.0%","0.0%","0.0%"],["0.872 [0.577, 1.172]","1.142 [0.902, 1.380]","0.175 [0.023, 0.381]","0.235 [0.061, 0.435]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="model-2-stressful-situations-and-negative-affect-ssit-na" class="level2">
+<h2 class="anchored" data-anchor-id="model-2-stressful-situations-and-negative-affect-ssit-na">Model 2: Stressful Situations and Negative Affect (SSIT-NA)</h2>
+<section id="model-specification-1" class="level3">
+<h3 class="anchored" data-anchor-id="model-specification-1">Model Specification</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>ssit_na_me_mod <span class="ot">&lt;-</span> <span class="fu">ctModelLavaan</span>(<span class="st">'</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="st">  # Measurement: one censored indicator per process (loading fixed to 1)</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit =~ esm25</span></span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="st">  na  =~ esm_na</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="st">  esm25  ~~ 0*esm25</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="st">  esm_na ~~ 0*esm_na</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a><span class="st">  # Drift: "Y ~ X" = effect of X on the rate of change of Y</span></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit ~ ssit_ssit*ssit + ssit_na*na</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a><span class="st">  na  ~ na_ssit*ssit  + na_na*na</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a><span class="st">  # Person-varying drift effects</span></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_ssit ~~ ssit_ssit</span></span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_na  ~~ ssit_na</span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a><span class="st">  na_ssit  ~~ na_ssit</span></span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a><span class="st">  na_na   ~~ na_na</span></span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a><span class="st">  # zdis moderates each drift effect</span></span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_ssit ~ zdis</span></span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a><span class="st">  ssit_na  ~ zdis</span></span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a><span class="st">  na_ssit  ~ zdis</span></span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a><span class="st">  na_na   ~ zdis</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a><span class="st">  # Person-varying diffusion (noise) SDs; noise covariance free, not varying</span></span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a><span class="st">  diff_ssit ~~ diff_ssit</span></span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a><span class="st">  diff_na  ~~ diff_na</span></span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a><span class="st">  # Indicator intercepts: person-varying by default; zdis predicts them</span></span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a><span class="st">  mm_esm25   ~ zdis</span></span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a><span class="st">  mm_esm_na ~ zdis</span></span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a><span class="st">  # Initial means fixed at 0 (levels carried by the intercepts)</span></span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a><span class="st">  T0m_ssit ~ 0*1</span></span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a><span class="st">  T0m_na  ~ 0*1</span></span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a><span class="st">'</span>,</span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"ct"</span>, <span class="at">id =</span> <span class="st">"id"</span>, <span class="at">time =</span> <span class="st">"time_hour"</span>,</span>
+<span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">manifestNames =</span> <span class="fu">c</span>(<span class="st">"esm25"</span>, <span class="st">"esm_na"</span>),</span>
+<span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">latentNames   =</span> <span class="fu">c</span>(<span class="st">"ssit"</span>, <span class="st">"na"</span>),</span>
+<span id="cb43-39"><a href="#cb43-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">TIpredNames   =</span> <span class="st">"zdis"</span>, <span class="at">tipredDefault =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb43-40"><a href="#cb43-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">manifesttype  =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>), <span class="at">censormin =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">censormax =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">7</span>),</span>
+<span id="cb43-41"><a href="#cb43-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">RESPONSE =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>,     <span class="co"># esm25: single item, steps of 1   -&gt; halfwidth 1/2</span></span>
+<span id="cb43-42"><a href="#cb43-42" aria-hidden="true" tabindex="-1"></a>                      <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span>),    <span class="co"># esm_na: mean of 3, steps of 1/3 -&gt; halfwidth 1/6</span></span>
+<span id="cb43-43"><a href="#cb43-43" aria-hidden="true" tabindex="-1"></a>                    <span class="dv">2</span>, <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb43-44"><a href="#cb43-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb43-45"><a href="#cb43-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-46"><a href="#cb43-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Check: 8 random effects; zdis on 4 drifts + 2 intercepts; diagonal MANIFESTVAR</span></span>
+<span id="cb43-47"><a href="#cb43-47" aria-hidden="true" tabindex="-1"></a>ssit_na_me_mod<span class="sc">$</span>pars <span class="sc">%&gt;%</span></span>
+<span id="cb43-48"><a href="#cb43-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(param)) <span class="sc">%&gt;%</span></span>
+<span id="cb43-49"><a href="#cb43-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(param, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb43-50"><a href="#cb43-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(matrix, row, col, param, indvarying, <span class="fu">starts_with</span>(<span class="st">"zdis"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          matrix row col         param indvarying zdis_effect
+1          DRIFT   1   1     ssit_ssit       TRUE        TRUE
+2          DRIFT   1   2       ssit_na       TRUE        TRUE
+3          DRIFT   2   1       na_ssit       TRUE        TRUE
+4          DRIFT   2   2         na_na       TRUE        TRUE
+5      DIFFUSION   1   1     diff_ssit       TRUE       FALSE
+6      DIFFUSION   2   1  diff_na_ssit      FALSE       FALSE
+7      DIFFUSION   2   2       diff_na       TRUE       FALSE
+8  MANIFESTMEANS   1   1      mm_esm25       TRUE        TRUE
+9  MANIFESTMEANS   2   1     mm_esm_na       TRUE        TRUE
+10         T0VAR   1   1    T0var_ssit      FALSE       FALSE
+11         T0VAR   2   1 T0var_na_ssit      FALSE       FALSE
+12         T0VAR   2   2      T0var_na      FALSE       FALSE</code></pre>
+</div>
+</div>
+</section>
+<section id="model-estimation-1" class="level3">
+<h3 class="anchored" data-anchor-id="model-estimation-1">Model Estimation</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Not run when rendering. Fitted objects are saved to <code>model_objects/</code> and read in below.</p>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Optimise</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>ssit_na_me_op <span class="ot">&lt;-</span> <span class="fu">ctFit</span>(</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  data,</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  ssit_na_me_mod,</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">priors =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">10</span>)</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(ssit_na_me_op, <span class="st">"model_objects/ssit_na_me_op.rds"</span>)</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Sample for reportable intervals</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>ssit_na_me_samp <span class="ot">&lt;-</span> <span class="fu">ctFitUncertainty</span>(</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  ssit_na_me_op,</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"sample"</span>,</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">10</span>,</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">control =</span> <span class="fu">list</span>(</span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">chains =</span> <span class="dv">4</span>,</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">maxDraws =</span> <span class="dv">40000</span>,</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">minESS =</span> <span class="dv">200</span>,</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">rhatTarget =</span> <span class="fl">1.01</span>,</span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">target_accept =</span> <span class="fl">0.95</span>,</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">processes =</span> T,</span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">seed =</span> <span class="dv">2026</span>))</span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(ssit_na_me_samp, <span class="st">"model_objects/ssit_na_me_samp.rds"</span>)</span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a>ntfy<span class="sc">::</span><span class="fu">ntfy_send</span>(<span class="st">"done running"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="load-model-objects-1" class="level3">
+<h3 class="anchored" data-anchor-id="load-model-objects-1">Load Model Objects</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>ssit_na_me_op    <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"model_objects/ssit_na_me_op.rds"</span>)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>ssit_na_me_samp  <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"model_objects/ssit_na_me_samp.rds"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="results-1" class="level3">
+<h3 class="anchored" data-anchor-id="results-1">Results</h3>
+<section id="optimised-model" class="level4">
+<h4 class="anchored" data-anchor-id="optimised-model">Optimised Model</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ssit_na_me_op)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Standardised residual covariance
+--------------------------------
+       esm25 esm_na
+esm25  0.589  0.256
+esm_na 0.256  0.528
+Note: on each subject's random effects estimated from their whole record, so
+      these are smoothed rather than filtered residuals
+
+Random-effects correlations
+---------------------------
+                       mean    sd   2.5%    50%  97.5%   mode      z
+ssit_na__ssit_ssit   -0.402 0.179 -0.709 -0.427  0.003 -0.407 -2.248
+na_ssit__ssit_ssit    0.013 0.221 -0.412  0.005  0.443 -0.014  0.058
+na_na__ssit_ssit     -0.140 0.215 -0.543 -0.141  0.277 -0.168 -0.648
+diff_ssit__ssit_ssit -0.348 0.149 -0.612 -0.358 -0.026 -0.367 -2.332
+diff_na__ssit_ssit    0.012 0.178 -0.329  0.008  0.380  0.013  0.065
+mm_esm25__ssit_ssit  -0.011 0.176 -0.359 -0.005  0.318  0.012 -0.061
+mm_esm_na__ssit_ssit -0.128 0.169 -0.460 -0.124  0.210 -0.122 -0.756
+na_ssit__ssit_na      0.554 0.259 -0.064  0.603  0.910  0.733  2.141
+na_na__ssit_na       -0.306 0.262 -0.723 -0.340  0.269 -0.368 -1.170
+diff_ssit__ssit_na    0.456 0.199  0.008  0.478  0.773  0.518  2.292
+diff_na__ssit_na      0.428 0.226 -0.081  0.466  0.763  0.499  1.900
+mm_esm25__ssit_na    -0.529 0.231 -0.854 -0.574  0.052 -0.615 -2.288
+mm_esm_na__ssit_na   -0.405 0.232 -0.749 -0.441  0.163 -0.467 -1.746
+na_na__na_ssit       -0.582 0.146 -0.796 -0.607 -0.237 -0.617 -3.983
+diff_ssit__na_ssit    0.139 0.206 -0.272  0.148  0.512  0.152  0.675
+diff_na__na_ssit      0.581 0.146  0.235  0.599  0.791  0.626  3.982
+mm_esm25__na_ssit    -0.408 0.159 -0.675 -0.428 -0.041 -0.445 -2.563
+mm_esm_na__na_ssit   -0.432 0.171 -0.708 -0.459 -0.049 -0.469 -2.527
+diff_ssit__na_na     -0.197 0.161 -0.478 -0.204  0.150 -0.201 -1.228
+diff_na__na_na       -0.716 0.078 -0.837 -0.727 -0.536 -0.735 -9.176
+mm_esm25__na_na       0.378 0.116  0.129  0.385  0.597  0.388  3.259
+mm_esm_na__na_na      0.253 0.132 -0.013  0.262  0.495  0.276  1.918
+diff_na__diff_ssit    0.540 0.109  0.300  0.553  0.721  0.554  4.950
+mm_esm25__diff_ssit  -0.514 0.106 -0.696 -0.523 -0.283 -0.539 -4.844
+mm_esm_na__diff_ssit -0.374 0.114 -0.576 -0.382 -0.122 -0.392 -3.274
+mm_esm25__diff_na    -0.495 0.086 -0.649 -0.500 -0.312 -0.502 -5.749
+mm_esm_na__diff_na   -0.454 0.096 -0.628 -0.460 -0.245 -0.471 -4.703
+mm_esm_na__mm_esm25   0.828 0.041  0.729  0.834  0.892  0.845 20.044
+
+Note: These reflect correlations between the raw / unconstrained parameters.
+------------------------------------------------------------------------
+
+Time-independent predictor effects
+----------------------------------
+                     mean    sd   2.5%    50% 97.5%   mode      z
+tip_zdis_ssit_ssit -0.070 0.057 -0.181 -0.072 0.041 -0.071 -1.226
+tip_zdis_ssit_na    0.076 0.094 -0.115  0.080 0.265  0.076  0.807
+tip_zdis_na_ssit    0.044 0.026 -0.005  0.044 0.097  0.044  1.692
+tip_zdis_na_na     -0.069 0.050 -0.170 -0.068 0.026 -0.070 -1.368
+tip_zdis_mm_esm25   0.706 0.137  0.448  0.703 0.970  0.712  5.150
+tip_zdis_mm_esm_na  0.432 0.074  0.290  0.429 0.578  0.437  5.866
+
+Note: Approximate (linearised) effects on the transformed parameters.
+------------------------------------------------------------------------
+
+System Matrices
+---------------
+             matrix row col   Mean    sd   2.5%    50%  97.5%   mode
+2           T0MEANS   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+3           T0MEANS   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+4            LAMBDA   1   1  1.000 0.000  1.000  1.000  1.000  1.000
+5            LAMBDA   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+6            LAMBDA   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+7            LAMBDA   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+8             DRIFT   1   1 -0.967 0.094 -1.173 -0.961 -0.795 -0.969
+9             DRIFT   1   2  0.601 0.170  0.267  0.602  0.943  0.609
+10            DRIFT   2   1  0.239 0.051  0.143  0.240  0.341  0.238
+11            DRIFT   2   2 -1.121 0.114 -1.348 -1.116 -0.910 -1.114
+16    MANIFESTMEANS   1   1  1.758 0.170  1.434  1.754  2.107  1.757
+17    MANIFESTMEANS   2   1  1.450 0.087  1.279  1.449  1.627  1.450
+18             CINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+19             CINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+24         asymCINT   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+25         asymCINT   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+26 asymDIFFUSIONcov   1   1  5.691 0.444  4.854  5.671  6.563  5.672
+27 asymDIFFUSIONcov   1   2  1.732 0.150  1.455  1.728  2.055  1.733
+28 asymDIFFUSIONcov   2   1  1.732 0.150  1.455  1.728  2.055  1.733
+29 asymDIFFUSIONcov   2   2  1.438 0.096  1.260  1.433  1.636  1.436
+30     DIFFUSIONcov   1   1  8.902 0.837  7.324  8.865 10.611  8.883
+31     DIFFUSIONcov   1   2  1.388 0.201  1.008  1.388  1.785  1.387
+32     DIFFUSIONcov   2   1  1.388 0.201  1.008  1.388  1.785  1.387
+33     DIFFUSIONcov   2   2  2.390 0.232  1.981  2.375  2.876  2.375
+34      MANIFESTcov   1   1  0.000 0.000  0.000  0.000  0.000  0.000
+35      MANIFESTcov   1   2  0.000 0.000  0.000  0.000  0.000  0.000
+36      MANIFESTcov   2   1  0.000 0.000  0.000  0.000  0.000  0.000
+37      MANIFESTcov   2   2  0.000 0.000  0.000  0.000  0.000  0.000
+38            T0cov   1   1  4.348 0.699  3.203  4.283  5.918  4.297
+39            T0cov   1   2  1.104 0.298  0.561  1.091  1.718  1.099
+40            T0cov   2   1  1.104 0.298  0.561  1.091  1.718  1.099
+41            T0cov   2   2  1.443 0.214  1.083  1.424  1.919  1.425
+42         RESPONSE   1   1  0.500 0.000  0.500  0.500  0.500  0.500
+43         RESPONSE   1   2  1.000 0.000  1.000  1.000  1.000  1.000
+44         RESPONSE   2   1  0.167 0.000  0.167  0.167  0.167  0.167
+45         RESPONSE   2   2  1.000 0.000  1.000  1.000  1.000  1.000
+46          dtDRIFT   1   1  0.408 0.032  0.342  0.408  0.467  0.406
+47          dtDRIFT   1   2  0.216 0.056  0.101  0.218  0.326  0.220
+48          dtDRIFT   2   1  0.086 0.016  0.055  0.087  0.115  0.086
+49          dtDRIFT   2   2  0.353 0.035  0.287  0.354  0.420  0.354
+52            T0cor   2   1  0.440 0.093  0.248  0.441  0.599  0.444
+56     DIFFUSIONcor   2   1  0.302 0.041  0.219  0.301  0.377  0.302
+60      MANIFESTcor   2   1    NaN    NA     NA     NA     NA    NaN
+64 asymDIFFUSIONcor   2   1  0.605 0.021  0.562  0.606  0.646  0.607
+
+Random-effects standard deviations
+----------------------------------
+           mean    sd  2.5%   50% 97.5%  mode
+ssit_ssit 0.517 0.106 0.347 0.507 0.756 0.512
+ssit_na   0.476 0.113 0.285 0.466 0.736 0.475
+na_ssit   0.175 0.034 0.116 0.172 0.248 0.171
+na_na     0.802 0.125 0.578 0.793 1.067 0.792
+diff_ssit 1.528 0.175 1.227 1.516 1.910 1.522
+diff_na   0.888 0.101 0.717 0.885 1.095 0.882
+mm_esm25  2.270 0.141 2.007 2.262 2.558 2.263
+mm_esm_na 1.156 0.067 1.029 1.153 1.293 1.155
+
+Fixed-effects / Population means
+--------------------------------
+                mean    sd   2.5%    50%  97.5%   mode
+ssit_ssit     -0.967 0.094 -1.173 -0.961 -0.795 -0.969
+ssit_na        0.601 0.170  0.267  0.602  0.943  0.609
+na_ssit        0.239 0.051  0.143  0.240  0.341  0.238
+na_na         -1.121 0.114 -1.348 -1.116 -0.910 -1.114
+diff_ssit      2.980 0.140  2.706  2.977  3.257  2.981
+diff_na_ssit   0.312 0.045  0.223  0.310  0.397  0.312
+diff_na        1.544 0.075  1.408  1.541  1.696  1.541
+mm_esm25       1.758 0.170  1.434  1.754  2.107  1.757
+mm_esm_na      1.450 0.087  1.279  1.449  1.627  1.450
+T0var_ssit     2.078 0.166  1.790  2.069  2.433  2.073
+T0var_na_ssit  0.478 0.117  0.254  0.474  0.691  0.478
+T0var_na       1.198 0.089  1.041  1.193  1.385  1.194
+
+Note: Population values on the transformed scale. Off-diagonal covariance
+      parameters (diff_na_ssit, T0var_na_ssit) are not correlations; T0cor,
+      DIFFUSIONcor under System Matrices, or ctSummaryMatrices(), give the
+      correlations. With three or more variables an estimate near 0 does not
+      show a correlation near 0. mode is the fit's estimate, the other columns
+      its posterior draws.
+------------------------------------------------------------------------
+Log posterior: -23986.72
+Log likelihood: -23932.09
+
+Note: The log likelihood is Laplace's (-23960.51) plus its error, integrated by
+      the random-effects check: se 0.3 by draws.
+------------------------------------------------------------------------
+Number of parameters: 54
+AIC: 47972.19
+
+Convergence: Predicted objective still available at this estimate: 1.02e-07
+             (joint displacement 0.000452 in the information metric). Status:
+             certified. Exact value: fit$uncertainty$certification$gap.
+------------------------------------------------------------------------
+Uncertainty draws: 1000
+
+Note: Julia backend; intervals from ctFitUncertainty(method = 'hessian') draws
+      pushed through the transforms. Intervals are from the curvature at the
+      estimate, and the posterior departs from that normal in 29 directions
+      (the interval check, fit$uncertainty$details$normalcheck):
+      ctFitUncertainty(fit, 'sample') samples it for intervals to report.
+------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+<section id="final-model-sampled-1" class="level4">
+<h4 class="anchored" data-anchor-id="final-model-sampled-1">Final Model (Sampled)</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(ssit_na_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Sampling: 4 chains, 14307 draws (3291-4288 per chain). Worst R-hat 1.008
+          (ssit_na), smallest n_eff 560 (mm_esm_na__ssit_na). 23 divergent
+          transitions. 3 transitions stopped at the random-effect correlation
+          bound. The population covariance is about rank 5 of 8 in the median
+          draw. ctModelImprove(fit, reduceOnly = TRUE) refits it with fewer
+          shared dimensions and own variances (poprank, popunique), and keeps
+          the fewest the data allow. The chains have not converged, so any
+          estimate with an R-hat above 1.01 is not a posterior summary. See
+          fit$sample.
+------------------------------------------------------------------------
+
+Standardised residual covariance
+--------------------------------
+       esm25 esm_na
+esm25  0.586  0.255
+esm_na 0.255  0.525
+Note: at the posterior mean of the population parameters, with each subject's
+      random effects re-estimated from their whole record
+
+Random-effects correlations
+---------------------------
+                       mean    sd   2.5%    50%  97.5%    n_eff  Rhat       z
+ssit_na__ssit_ssit   -0.465 0.204 -0.791 -0.492  0.004 1720.334 1.003  -2.281
+na_ssit__ssit_ssit    0.102 0.217 -0.318  0.103  0.518 1450.303 1.004   0.470
+na_na__ssit_ssit     -0.245 0.181 -0.585 -0.248  0.121 1937.346 1.003  -1.352
+diff_ssit__ssit_ssit -0.457 0.117 -0.659 -0.468 -0.200 2000.598 1.002  -3.909
+diff_na__ssit_ssit    0.110 0.164 -0.219  0.113  0.423 1602.094 1.004   0.671
+mm_esm25__ssit_ssit  -0.018 0.150 -0.310 -0.018  0.273  897.691 1.003  -0.121
+mm_esm_na__ssit_ssit -0.123 0.149 -0.408 -0.124  0.175  918.169 1.003  -0.826
+na_ssit__ssit_na      0.526 0.248 -0.038  0.561  0.902 1830.632 1.003   2.119
+na_na__ssit_na       -0.256 0.270 -0.717 -0.278  0.324 1304.116 1.002  -0.945
+diff_ssit__ssit_na    0.492 0.203  0.020  0.519  0.809  856.704 1.003   2.429
+diff_na__ssit_na      0.378 0.245 -0.179  0.411  0.761 1061.547 1.004   1.542
+mm_esm25__ssit_na    -0.496 0.225 -0.841 -0.525  0.038  572.106 1.006  -2.200
+mm_esm_na__ssit_na   -0.362 0.242 -0.747 -0.393  0.211  559.861 1.005  -1.492
+na_na__na_ssit       -0.675 0.109 -0.865 -0.685 -0.433 1922.999 1.001  -6.193
+diff_ssit__na_ssit    0.147 0.170 -0.187  0.150  0.465 2245.784 1.001   0.865
+diff_na__na_ssit      0.676 0.107  0.440  0.686  0.855 1776.420 1.001   6.330
+mm_esm25__na_ssit    -0.431 0.136 -0.679 -0.438 -0.148 1542.699 1.003  -3.172
+mm_esm_na__na_ssit   -0.440 0.133 -0.673 -0.448 -0.158 1243.340 1.001  -3.316
+diff_ssit__na_na     -0.136 0.140 -0.399 -0.140  0.143 3248.442 1.000  -0.978
+diff_na__na_na       -0.781 0.052 -0.867 -0.786 -0.667 3733.555 1.002 -15.140
+mm_esm25__na_na       0.348 0.110  0.121  0.351  0.549 3785.596 1.000   3.165
+mm_esm_na__na_na      0.255 0.115  0.020  0.259  0.472 3583.401 1.000   2.222
+diff_na__diff_ssit    0.450 0.109  0.221  0.454  0.647 3900.163 1.000   4.133
+mm_esm25__diff_ssit  -0.492 0.088 -0.652 -0.498 -0.305 2939.085 1.000  -5.573
+mm_esm_na__diff_ssit -0.355 0.095 -0.529 -0.358 -0.156 2781.219 1.001  -3.742
+mm_esm25__diff_na    -0.458 0.083 -0.609 -0.462 -0.287 7049.743 1.000  -5.546
+mm_esm_na__diff_na   -0.435 0.084 -0.592 -0.439 -0.263 6870.201 1.000  -5.167
+mm_esm_na__mm_esm25   0.835 0.027  0.775  0.837  0.883 7324.902 1.001  30.454
+
+Note: These reflect correlations between the raw / unconstrained parameters.
+------------------------------------------------------------------------
+
+Time-independent predictor effects
+----------------------------------
+                     mean    sd   2.5%    50% 97.5%     n_eff  Rhat      z
+tip_zdis_ssit_ssit -0.077 0.069 -0.214 -0.077 0.056  6835.163 1.000 -1.125
+tip_zdis_ssit_na    0.069 0.107 -0.132  0.066 0.283  4691.341 1.000  0.641
+tip_zdis_na_ssit    0.052 0.033 -0.009  0.051 0.119  5062.116 1.001  1.590
+tip_zdis_na_na     -0.074 0.066 -0.204 -0.074 0.056  7905.105 1.001 -1.130
+tip_zdis_mm_esm25   0.695 0.141  0.424  0.696 0.975 11980.224 1.000  4.930
+tip_zdis_mm_esm_na  0.427 0.076  0.282  0.426 0.576 11640.607 1.000  5.645
+
+Note: Approximate (linearised) effects on the transformed parameters.
+------------------------------------------------------------------------
+
+System Matrices
+---------------
+             matrix row col   Mean    sd   2.5%    50%  97.5%
+2           T0MEANS   1   1  0.000 0.000  0.000  0.000  0.000
+3           T0MEANS   2   1  0.000 0.000  0.000  0.000  0.000
+4            LAMBDA   1   1  1.000 0.000  1.000  1.000  1.000
+5            LAMBDA   1   2  0.000 0.000  0.000  0.000  0.000
+6            LAMBDA   2   1  0.000 0.000  0.000  0.000  0.000
+7            LAMBDA   2   2  1.000 0.000  1.000  1.000  1.000
+8             DRIFT   1   1 -1.056 0.130 -1.340 -1.047 -0.833
+9             DRIFT   1   2  0.667 0.217  0.272  0.655  1.125
+10            DRIFT   2   1  0.291 0.070  0.169  0.285  0.442
+11            DRIFT   2   2 -1.290 0.175 -1.680 -1.271 -0.999
+16    MANIFESTMEANS   1   1  1.771 0.180  1.406  1.772  2.117
+17    MANIFESTMEANS   2   1  1.457 0.090  1.277  1.459  1.633
+18             CINT   1   1  0.000 0.000  0.000  0.000  0.000
+19             CINT   2   1  0.000 0.000  0.000  0.000  0.000
+24         asymCINT   1   1  0.000 0.000  0.000  0.000  0.000
+25         asymCINT   2   1  0.000 0.000  0.000  0.000  0.000
+26 asymDIFFUSIONcov   1   1  5.690 0.481  4.811  5.671  6.692
+27 asymDIFFUSIONcov   1   2  1.759 0.159  1.468  1.752  2.093
+28 asymDIFFUSIONcov   2   1  1.759 0.159  1.468  1.752  2.093
+29 asymDIFFUSIONcov   2   2  1.416 0.103  1.228  1.413  1.627
+30     DIFFUSIONcov   1   1  9.632 1.051  7.834  9.551 11.898
+31     DIFFUSIONcov   1   2  1.518 0.248  1.059  1.513  2.023
+32     DIFFUSIONcov   2   1  1.518 0.248  1.059  1.513  2.023
+33     DIFFUSIONcov   2   2  2.618 0.307  2.100  2.591  3.294
+34      MANIFESTcov   1   1  0.000 0.000  0.000  0.000  0.000
+35      MANIFESTcov   1   2  0.000 0.000  0.000  0.000  0.000
+36      MANIFESTcov   2   1  0.000 0.000  0.000  0.000  0.000
+37      MANIFESTcov   2   2  0.000 0.000  0.000  0.000  0.000
+38            T0cov   1   1  4.414 0.714  3.183  4.350  5.967
+39            T0cov   1   2  1.110 0.295  0.570  1.099  1.725
+40            T0cov   2   1  1.110 0.295  0.570  1.099  1.725
+41            T0cov   2   2  1.457 0.216  1.089  1.441  1.928
+42         RESPONSE   1   1  0.500 0.000  0.500  0.500  0.500
+43         RESPONSE   1   2  1.000 0.000  1.000  1.000  1.000
+44         RESPONSE   2   1  0.167 0.000  0.167  0.167  0.167
+45         RESPONSE   2   2  1.000 0.000  1.000  1.000  1.000
+46          dtDRIFT   1   1  0.382 0.040  0.300  0.383  0.458
+47          dtDRIFT   1   2  0.212 0.062  0.092  0.212  0.336
+48          dtDRIFT   2   1  0.093 0.018  0.058  0.092  0.128
+49          dtDRIFT   2   2  0.308 0.045  0.218  0.310  0.393
+52            T0cor   2   1  0.437 0.089  0.249  0.442  0.598
+56     DIFFUSIONcor   2   1  0.304 0.044  0.212  0.305  0.387
+60      MANIFESTcor   2   1    NaN    NA     NA     NA     NA
+64 asymDIFFUSIONcor   2   1  0.619 0.021  0.576  0.620  0.660
+
+Random-effects standard deviations
+----------------------------------
+           mean    sd  2.5%   50% 97.5%     n_eff  Rhat
+ssit_ssit 0.777 0.179 0.479 0.759 1.179  2366.336 1.002
+ssit_na   0.539 0.176 0.238 0.524 0.919   649.408 1.008
+na_ssit   0.239 0.058 0.138 0.235 0.366  1556.600 1.005
+na_na     1.175 0.211 0.813 1.157 1.635  3400.011 1.002
+diff_ssit 1.783 0.213 1.411 1.769 2.243  4186.207 1.001
+diff_na   1.097 0.138 0.858 1.087 1.399  5312.953 1.001
+mm_esm25  2.313 0.149 2.042 2.306 2.623 13424.793 1.001
+mm_esm_na 1.180 0.072 1.049 1.176 1.327 12743.334 1.000
+
+Fixed-effects / Population means
+--------------------------------
+                mean    sd   2.5%    50%  97.5%     n_eff  Rhat
+ssit_ssit     -1.056 0.130 -1.340 -1.047 -0.833  2029.005 1.004
+ssit_na        0.667 0.217  0.272  0.655  1.125  1561.654 1.005
+na_ssit        0.291 0.070  0.169  0.285  0.442  1898.242 1.006
+na_na         -1.290 0.175 -1.680 -1.271 -0.999  2535.808 1.004
+diff_ssit      3.099 0.168  2.799  3.091  3.449  5777.617 1.001
+diff_na_ssit   0.314 0.049  0.215  0.315  0.408  2792.258 1.003
+diff_na        1.615 0.094  1.449  1.610  1.815  5707.577 1.001
+mm_esm25       1.771 0.180  1.406  1.772  2.117 14307.000 1.000
+mm_esm_na      1.457 0.090  1.277  1.459  1.633 14307.000 1.000
+T0var_ssit     2.094 0.168  1.784  2.086  2.443 14307.000 1.000
+T0var_na_ssit  0.474 0.111  0.254  0.475  0.690 14307.000 1.000
+T0var_na       1.204 0.088  1.044  1.200  1.389 14307.000 1.000
+
+Note: Population values on the transformed scale. Off-diagonal covariance
+      parameters (diff_na_ssit, T0var_na_ssit) are not correlations; T0cor,
+      DIFFUSIONcor under System Matrices, or ctSummaryMatrices(), give the
+      correlations. With three or more variables an estimate near 0 does not
+      show a correlation near 0.
+------------------------------------------------------------------------
+Number of parameters: 54
+Uncertainty draws: 14307
+
+Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
+      pushed through the transforms.
+------------------------------------------------------------------------</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="discrete-time-effects-1" class="level3">
+<h3 class="anchored" data-anchor-id="discrete-time-effects-1">Discrete-Time Effects</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ssit_na_dp <span class="ot">&lt;-</span> <span class="fu">get_discrete</span>(ssit_na_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="all-effects-1" class="level4">
+<h4 class="anchored" data-anchor-id="all-effects-1">All Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp) <span class="sc">+</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Standardised discrete-time effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-38-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="autoregressive-effects-1" class="level4">
+<h4 class="anchored" data-anchor-id="autoregressive-effects-1">Autoregressive Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"AR"</span>) <span class="sc">+</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Autoregressive effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="cross-lagged-effects-1" class="level4">
+<h4 class="anchored" data-anchor-id="cross-lagged-effects-1">Cross-Lagged Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"CR"</span>) <span class="sc">+</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-40-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="peak-effects-1" class="level4">
+<h4 class="anchored" data-anchor-id="peak-effects-1">Peak Effects</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_table</span>(ssit_na_dp) <span class="sc">%&gt;%</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-8f2a707565f7c5eb9dd3" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-8f2a707565f7c5eb9dd3">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["na → na","ssit → ssit","na → ssit","ssit → na"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["0.570 [0.432, 0.734]","0.701 [0.553, 0.873]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.911 [0.708, 1.153]","1.108 [0.889, 1.353]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="comparing-the-two-models" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-the-two-models">Comparing the Two Models</h2>
+<p>Side-by-side peak cross-lagged effects of stressful situations.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-DIS</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_dis_dp),</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-NA</span><span class="st">`</span>  <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_na_dp),</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"Model"</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="st">`</span><span class="at">Effect type</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Cross-lagged"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-957f5ff1e1f7e0db5c29" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-957f5ff1e1f7e0db5c29">{"x":{"filter":"none","vertical":false,"data":[["SSIT-DIS","SSIT-DIS","SSIT-NA","SSIT-NA"],["Cross-lagged","Cross-lagged","Cross-lagged","Cross-lagged"],["dis → ssit","ssit → dis","na → ssit","ssit → na"],["0.067 [0.008, 0.140]","0.087 [0.022, 0.161]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["1.000 [0.800, 1.200]","1.000 [0.800, 1.200]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["2.622 [2.103, 3.126]","2.622 [2.103, 3.126]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.175 [0.023, 0.381]","0.235 [0.061, 0.435]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Model<\/th>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Model","targets":0},{"name":"Effect type","targets":1},{"name":"Effect (from → to)","targets":2},{"name":"Peak","targets":3},{"name":"Peak time (h)","targets":4},{"name":"Half-life (h)","targets":5},{"name":"% draws not halved","targets":6},{"name":"Area (0–12 h)","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
 </section>
 </section>
 

@@ -11,7 +11,7 @@ execute:
 # Preparation
 ## Load Packages
 ```{r}
-# remotes::install_github('cdriveraus/ctsem')
+# remotes::install_github('cdriveraus/ctsem', force = T)
 # ctJuliaInstall()
 pacman::p_load(tidyverse, haven, ctsem, ntfy)
 Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9")  # same topic you subscribed to in the phone app
@@ -191,88 +191,402 @@ bar_pct(data, esm25)
 ```
 
 # Analysis
-## SSIT-NA
+
+## Setup
+
+```{r}
+ctJuliaSetup(threads = 10, force = TRUE)
+```
+
+Settings and helpers used for both final models. All discrete-time effects are computed at the population mean and **standardised** (by the model-implied stationary SDs), over intervals of 0–12 hours (`time_hour` is the time unit). Cross-lagged plots share one y-axis (`cr_ylim`) so they can be compared directly.
+
+```{r}
+dt_times <- seq(0, 12, by = 0.1)   # time intervals (hours)
+dt_nsamp <- 1000                   # posterior draws used for discrete-time curves
+cr_ylim  <- c(-0.15, 0.30)         # shared y-axis for all cross-lagged plots; adjust after a first look
+
+# ctModelImprove() returns a list with $fit; a plain fit passes through
+get_fit <- function(x) if (inherits(x, "ctModelImprove")) x$fit else x
+
+# Peak, time of peak, half-life, and area under each curve: median [95% CrI]
+peak_table <- function(dp) {
+  summary(dp) %>%
+    mutate(
+      effect = paste0(col, " → ", row),
+      type   = if_else(row == col, "Autoregressive", "Cross-lagged"),
+      value  = sprintf("%.3f [%.3f, %.3f]", `50%`, `2.5%`, `97.5%`)
+    ) %>%
+    select(type, effect, quantity, value, beyond) %>%
+    group_by(type, effect) %>%
+    mutate(halftime_beyond = beyond[quantity == "halftime"]) %>%
+    ungroup() %>%
+    select(-beyond) %>%
+    pivot_wider(names_from = quantity, values_from = value) %>%
+    relocate(halftime_beyond, .after = halftime) %>%
+    mutate(halftime_beyond = scales::percent(halftime_beyond, accuracy = 0.1)) %>%
+    arrange(type, effect) %>%
+    rename(
+      `Effect type`            = type,
+      `Effect (from → to)` = effect,
+      `Peak`                   = peak,
+      `Peak time (h)`          = peaktime,
+      `Half-life (h)`          = halftime,
+      `% draws not halved`     = halftime_beyond,
+      `Area (0–12 h)`     = area
+    )
+}
+```
+
+:::callout-note
+**Reading the peak table.** `Peak` is the standardised coefficient of largest magnitude across intervals; `Peak time` is the interval (hours) where it occurs; `Half-life` is when the effect falls to half its peak (`% draws not halved` = share of draws where that doesn't happen within 12 h); `Area` is the cumulative effect across 0–12 h. Values are posterior medians [95% CrI].
+:::
+
+## Model 1: Stressful Situations and Disorganized Experiences (SSIT-DIS)
+
 ### Model Specification
 
 ```{r}
-ssit_dis_mod <- ctModel(
-    type = "ct",
-    id = "id",
-    time = "time_hour",                                   # CHANGE 1
-    manifestNames = c("esm25", "esm_dis"),
-    latentNames = c("ssit", "dis", "ssit_trend", "dis_trend"),
-    # TIpredNames = c("zdis"),
-    tipredDefault = FALSE,
-    manifesttype = c(4,4),
-    censormin    = c(1, 1),
-    censormax    = c(7, 7),
-    RESPONSE     = matrix(c(
-                0.5, 1,  # esm25: single item, steps of 1  -> halfwidth 1/2
-                1/6, 1), # esm_dis: mean of 3, steps of 1/3 -> halfwidth 1/6
-    nrow = 2, byrow = TRUE),
-    LAMBDA = cbind(diag(2), diag(2)),
-    DRIFT = matrix(c( # Y_X = Y <- X
-    "ssit_ssit, indvarying=TRUE", "ssit_dis, indvarying=TRUE", 0, 0,
-    "dis_ssit, indvarying=TRUE",  "dis_dis, indvarying=TRUE",  0, 0,
-    0, 0, "ssit_trend_drift", 0,
-    0, 0, 0, "dis_trend_drift"),
-    4, 4, byrow = T),
-DIFFUSION = matrix(c(
-    "diff_ssit, indvarying=TRUE", 0, 0, 0,
-    "diff_dis_ssit",              "diff_dis, indvarying=TRUE", 0, 0,
-    0, 0, 0, 0,
-    0, 0, 0, 0),
-    4, 4, byrow = T),
-    T0VAR = matrix(c(
-        "T0var_ssit",     0,           0, 0,
-        "T0cov_dis_ssit", "T0var_dis", 0, 0,
-        0, 0, 0, 0,
-        0, 0, 0, 0),
-        4, 4, byrow = T),
-    T0MEANS = c(0, 0,
-                "T0m_ssit_trend",
-                "T0m_dis_trend"),
-    CINT = c(0, 0,
-             "cint_ssit_trend",
-             "cint_dis_trend"),
-    MANIFESTMEANS = 0,
-    MANIFESTVAR = matrix(c(                                # CHANGE 2
-        "mvar_ssit",     0,
-        "mvar_dis_ssit", "mvar_dis"),
-        2, 2, byrow = T)
-    )
+ssit_dis_me_mod <- ctModelLavaan('
+  # Measurement: one censored indicator per process (loading fixed to 1)
+  ssit =~ esm25
+  dis  =~ esm_dis
+  esm25  ~~ 0*esm25
+  esm_dis ~~ 0*esm_dis
 
-# Confirm: 6 random effects, tipreds where you expect them
-ssit_dis_mod$pars %>%
+  # Drift: "Y ~ X" = effect of X on the rate of change of Y
+  ssit ~ ssit_ssit*ssit + ssit_dis*dis
+  dis  ~ dis_ssit*ssit  + dis_dis*dis
+
+  # Person-varying drift effects
+  ssit_ssit ~~ ssit_ssit
+  ssit_dis  ~~ ssit_dis
+  dis_ssit  ~~ dis_ssit
+  dis_dis   ~~ dis_dis
+
+  # zdis moderates each drift effect
+  ssit_ssit ~ zdis
+  ssit_dis  ~ zdis
+  dis_ssit  ~ zdis
+  dis_dis   ~ zdis
+
+  # Person-varying diffusion (noise) SDs; noise covariance free, not varying
+  diff_ssit ~~ diff_ssit
+  diff_dis  ~~ diff_dis
+
+  # Indicator intercepts: person-varying by default; zdis predicts them
+  mm_esm25   ~ zdis
+  mm_esm_dis ~ zdis
+
+  # Initial means fixed at 0 (levels carried by the intercepts)
+  T0m_ssit ~ 0*1
+  T0m_dis  ~ 0*1
+',
+  type = "ct", id = "id", time = "time_hour",
+  manifestNames = c("esm25", "esm_dis"),
+  latentNames   = c("ssit", "dis"),
+  TIpredNames   = "zdis", tipredDefault = FALSE,
+  manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
+  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+                      1/6, 1),    # esm_dis: mean of 3, steps of 1/3 -> halfwidth 1/6
+                    2, 2, byrow = TRUE)
+)
+
+# Check: 8 random effects; zdis on 4 drifts + 2 intercepts; diagonal MANIFESTVAR
+ssit_dis_me_mod$pars %>%
   filter(!is.na(param)) %>%
   distinct(param, .keep_all = TRUE) %>%
   select(matrix, row, col, param, indvarying, starts_with("zdis"))
 ```
-### Run Model
-#### NUTS
+
+### Model Estimation
+
+:::callout-note
+Not run when rendering. Fitted objects are saved to `model_objects/` and read in below.
+:::
+
 ```{r}
 #| eval: false
-ctJuliaSetup(threads = 32, force = TRUE)   # restart Julia with 32 threads
-ssit_dis_fit <- ctFit(
-  datalong = data,
-  model    = ssit_dis_mod,
-  optimize = FALSE,                 # sample the posterior (NUTS) instead of optimizing
-  priors   = TRUE,                  # needed for sampling; ctsem warns without it
-  cores    = 32,                    # total CPU budget across all chains
-  sampleControl = list(
-    chains     = 4,
-    draws = 250,
-    maxDraws   = 16000,     # explicit cap per chain
-    warmup     = 1000,              # 1000 burn-in, 1000 kept per chain
-    minESS     = 200,               # stop target: worst parameter's ESS ≥ 200
-    rhatTarget = 1.01,              # stop target: R-hat ≤ 1.01
-    processes  = T,              # run the 4 chains in parallel worker processes
-    seed       = 2026
-  ),
-  verbose = 1                       # progress output
+# 1. Optimise
+ssit_dis_me_op <- ctFit(
+  data,
+  ssit_dis_me_mod,
+  priors = TRUE,
+  cores = 10)
+saveRDS(ssit_dis_me_op, "model_objects/ssit_dis_me_op.rds")
+
+# 2. Reduce (drop unsupported parameters)
+ssit_dis_me_op_imp <- ctModelImprove(ssit_dis_me_op, reduceOnly = TRUE)
+saveRDS(ssit_dis_me_op_imp, "model_objects/ssit_dis_me_op_imp.rds")
+
+# 3. Sample for reportable intervals
+ssit_dis_me_samp <- ctFitUncertainty(
+  ssit_dis_me_op_imp$fit,
+  method = "sample",
+  cores = 10,
+  control = list(
+    chains = 4,
+    maxDraws = 40000,
+    minESS = 200,
+    rhatTarget = 1.01,
+    processes = T,
+    seed = 2026))
+saveRDS(ssit_dis_me_samp, "model_objects/ssit_dis_me_samp.rds")
+
+ntfy::ntfy_send("done running")
+```
+
+### Load Model Objects
+
+```{r}
+ssit_dis_me_op      <- readRDS("model_objects/ssit_dis_me_op.rds")
+ssit_dis_me_op_imp  <- readRDS("model_objects/ssit_dis_me_op_imp.rds")
+ssit_dis_me_samp    <- readRDS("model_objects/ssit_dis_me_samp.rds")
+```
+
+### Results
+
+#### Initial Optimised Model
+
+```{r}
+summary(ssit_dis_me_op)
+```
+
+#### Model Reduction (`ctModelImprove`)
+
+What was reduced or removed:
+
+```{r}
+ssit_dis_me_op_imp
+```
+
+```{r}
+summary(get_fit(ssit_dis_me_op_imp))
+```
+
+#### Final Model (Sampled)
+
+```{r}
+summary(ssit_dis_me_samp)
+```
+
+### Discrete-Time Effects
+
+```{r}
+ssit_dis_dp <- ctDiscretePars(
+  ssit_dis_me_samp,
+  times       = dt_times,
+  nsamples    = dt_nsamp,
+  standardise = TRUE,   # standardised by stationary SDs
+  plot        = FALSE
+)
+```
+
+#### All Effects
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+ctDiscreteParsPlot(ssit_dis_dp, ylab = "Standardised coefficient") +
+  labs(title = "SSIT-DIS: Standardised discrete-time effects")
+```
+
+#### Autoregressive Effects
+
+```{r}
+ctDiscreteParsPlot(ssit_dis_dp, indices = "AR", ylab = "Standardised coefficient") +
+  labs(title = "SSIT-DIS: Autoregressive effects")
+```
+
+#### Cross-Lagged Effects
+
+```{r}
+ctDiscreteParsPlot(ssit_dis_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
+  labs(title = "SSIT-DIS: Standardised cross-lagged effects")
+```
+
+#### Peak Effects
+
+```{r}
+peak_table(ssit_dis_dp) %>%
+  DT::datatable(rownames = FALSE, options = list(dom = "t"))
+```
+
+## Model 2: Stressful Situations and Negative Affect (SSIT-NA)
+
+### Model Specification
+
+```{r}
+ssit_na_me_mod <- ctModelLavaan('
+  # Measurement: one censored indicator per process (loading fixed to 1)
+  ssit =~ esm25
+  na  =~ esm_na
+  esm25  ~~ 0*esm25
+  esm_na ~~ 0*esm_na
+
+  # Drift: "Y ~ X" = effect of X on the rate of change of Y
+  ssit ~ ssit_ssit*ssit + ssit_na*na
+  na  ~ na_ssit*ssit  + na_na*na
+
+  # Person-varying drift effects
+  ssit_ssit ~~ ssit_ssit
+  ssit_na  ~~ ssit_na
+  na_ssit  ~~ na_ssit
+  na_na   ~~ na_na
+
+  # zdis moderates each drift effect
+  ssit_ssit ~ zdis
+  ssit_na  ~ zdis
+  na_ssit  ~ zdis
+  na_na   ~ zdis
+
+  # Person-varying diffusion (noise) SDs; noise covariance free, not varying
+  diff_ssit ~~ diff_ssit
+  diff_na  ~~ diff_na
+
+  # Indicator intercepts: person-varying by default; zdis predicts them
+  mm_esm25   ~ zdis
+  mm_esm_na ~ zdis
+
+  # Initial means fixed at 0 (levels carried by the intercepts)
+  T0m_ssit ~ 0*1
+  T0m_na  ~ 0*1
+',
+  type = "ct", id = "id", time = "time_hour",
+  manifestNames = c("esm25", "esm_na"),
+  latentNames   = c("ssit", "na"),
+  TIpredNames   = "zdis", tipredDefault = FALSE,
+  manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
+  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+                      1/6, 1),    # esm_na: mean of 3, steps of 1/3 -> halfwidth 1/6
+                    2, 2, byrow = TRUE)
 )
 
-saveRDS(ssit_dis_fit, "model_objects/ssit_dis_fit.rds")
-beepr::beep(8)
+# Check: 8 random effects; zdis on 4 drifts + 2 intercepts; diagonal MANIFESTVAR
+ssit_na_me_mod$pars %>%
+  filter(!is.na(param)) %>%
+  distinct(param, .keep_all = TRUE) %>%
+  select(matrix, row, col, param, indvarying, starts_with("zdis"))
+```
+
+### Model Estimation
+
+:::callout-note
+Not run when rendering. Fitted objects are saved to `model_objects/` and read in below.
+:::
+
+```{r}
+#| eval: false
+# 1. Optimise
+ssit_na_me_op <- ctFit(
+  data,
+  ssit_na_me_mod,
+  priors = TRUE,
+  cores = 10)
+saveRDS(ssit_na_me_op, "model_objects/ssit_na_me_op.rds")
+
+# 2. Sample for reportable intervals
+ssit_na_me_samp <- ctFitUncertainty(
+  ssit_na_me_op,
+  method = "sample",
+  cores = 10,
+  control = list(
+    chains = 4,
+    maxDraws = 40000,
+    minESS = 200,
+    rhatTarget = 1.01,
+    target_accept = 0.95,
+    processes = T,
+    seed = 2026))
+saveRDS(ssit_na_me_samp, "model_objects/ssit_na_me_samp.rds")
+
 ntfy::ntfy_send("done running")
+```
+
+### Load Model Objects
+
+```{r}
+ssit_na_me_op    <- readRDS("model_objects/ssit_na_me_op.rds")
+ssit_na_me_samp  <- readRDS("model_objects/ssit_na_me_samp.rds")
+```
+
+### Results
+
+#### Optimised Model
+
+```{r}
+summary(ssit_na_me_op)
+```
+
+#### Final Model (Sampled)
+
+```{r}
+summary(ssit_na_me_samp)
+```
+
+### Discrete-Time Effects
+
+```{r}
+ssit_na_dp <- ctDiscretePars(
+  ssit_na_me_samp,
+  times       = dt_times,
+  nsamples    = dt_nsamp,
+  standardise = TRUE,   # standardised by stationary SDs
+  plot        = FALSE
+)
+```
+
+#### All Effects
+
+```{r}
+#| fig-width: 9
+#| fig-height: 6
+ctDiscreteParsPlot(ssit_na_dp, ylab = "Standardised coefficient") +
+  labs(title = "SSIT-NA: Standardised discrete-time effects")
+```
+
+#### Autoregressive Effects
+
+```{r}
+ctDiscreteParsPlot(ssit_na_dp, indices = "AR", ylab = "Standardised coefficient") +
+  labs(title = "SSIT-NA: Autoregressive effects")
+```
+
+#### Cross-Lagged Effects
+
+```{r}
+ctDiscreteParsPlot(ssit_na_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
+  labs(title = "SSIT-NA: Standardised cross-lagged effects")
+```
+
+#### Peak Effects
+
+```{r}
+peak_table(ssit_na_dp) %>%
+  DT::datatable(rownames = FALSE, options = list(dom = "t"))
+```
+
+## Comparing the Two Models
+
+### Standardised Cross-Lagged Effects
+
+```{r}
+#| fig-width: 10
+#| fig-height: 5
+library(patchwork)
+(ctDiscreteParsPlot(ssit_dis_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
+   labs(title = "SSIT-DIS")) +
+(ctDiscreteParsPlot(ssit_na_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
+   labs(title = "SSIT-NA"))
+```
+
+### Peak Cross-Lagged Effects
+
+```{r}
+bind_rows(
+  `SSIT-DIS` = peak_table(ssit_dis_dp),
+  `SSIT-NA`  = peak_table(ssit_na_dp),
+  .id = "Model"
+) %>%
+  filter(`Effect type` == "Cross-lagged") %>%
+  DT::datatable(rownames = FALSE, options = list(dom = "t"))
 ```
