@@ -162,7 +162,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#peak-effects-1" id="toc-peak-effects-1" class="nav-link" data-scroll-target="#peak-effects-1">Peak Effects</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#comparing-the-two-models" id="toc-comparing-the-two-models" class="nav-link" data-scroll-target="#comparing-the-two-models">Comparing the Two Models</a></li>
+  <li><a href="#comparing-the-two-models" id="toc-comparing-the-two-models" class="nav-link" data-scroll-target="#comparing-the-two-models">Comparing the Two Models</a>
+  <ul>
+  <li><a href="#standardised-cross-lagged-effects" id="toc-standardised-cross-lagged-effects" class="nav-link" data-scroll-target="#standardised-cross-lagged-effects">Standardised Cross-Lagged Effects</a></li>
+  <li><a href="#peak-cross-lagged-effects" id="toc-peak-cross-lagged-effects" class="nav-link" data-scroll-target="#peak-cross-lagged-effects">Peak Cross-Lagged Effects</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
@@ -349,8 +353,8 @@ Note
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span><span class="fu">round</span>(.x, <span class="dv">2</span>))) <span class="sc">%&gt;%</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-56fe4cec29746316b601" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-56fe4cec29746316b601">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18"],["id","day","beep","date","time","zdis","esm25","esm02","esm03","esm06","esm04","esm07","esm10","datetime","time_hour","time_day","esm_na","esm_dis"],[12708,12707,12708,12708,12708,12708,7716,7716,7716,7715,7716,7716,7716,12708,12708,12708,7715,7716],[0,0,0,0,0,0,0.39,0.39,0.39,0.39,0.39,0.39,0.39,0,0,0,0.39,0.39],[203,8,20,135,6238,24,7,7,7,7,7,7,7,11745,9893,9893,19,19],[2141.41,4.58,5.62,null,null,0.1,2.78,1.99,2.36,1.58,1.76,1.72,1.63,null,86.61,3.61,1.98,1.7],[72.09999999999999,2.25,34.35,null,null,1.07,1.95,1.49,1.75,1.2,1.41,1.35,1.27,null,53.8,2.24,1.16,1.2],[2001,1,1,null,null,-0.7,1,1,1,1,1,1,1,null,0,0,1,1],[2257,8,1008,null,null,3.65,7,7,7,7,7,7,7,null,178.43,7.43,7,7],[256,7,1007,null,null,4.35,6,6,6,6,6,6,6,null,178.43,7.43,6,6],[-0.27,-0.02,28.86,null,null,1.57,0.76,1.56,1.1,2.47,2,2.05,2.32,null,0,0,1.25,2.05],[2.05,1.79,837.79,null,null,4.48,2.33,4.69,3.09,9.050000000000001,6.31,6.61,7.97,null,1.77,1.77,4.18,6.99]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>name<\/th>\n      <th>n<\/th>\n      <th>missing<\/th>\n      <th>unique<\/th>\n      <th>mean<\/th>\n      <th>sd<\/th>\n      <th>min<\/th>\n      <th>max<\/th>\n      <th>range<\/th>\n      <th>skew<\/th>\n      <th>kurt<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8,9,10,11]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"name","targets":1},{"name":"n","targets":2},{"name":"missing","targets":3},{"name":"unique","targets":4},{"name":"mean","targets":5},{"name":"sd","targets":6},{"name":"min","targets":7},{"name":"max","targets":8},{"name":"range","targets":9},{"name":"skew","targets":10},{"name":"kurt","targets":11}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-e31d075abdcf9de0748b" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-e31d075abdcf9de0748b">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18"],["id","day","beep","date","time","zdis","esm25","esm02","esm03","esm06","esm04","esm07","esm10","datetime","time_hour","time_day","esm_na","esm_dis"],[12708,12707,12708,12708,12708,12708,7716,7716,7716,7715,7716,7716,7716,12708,12708,12708,7715,7716],[0,0,0,0,0,0,0.39,0.39,0.39,0.39,0.39,0.39,0.39,0,0,0,0.39,0.39],[203,8,20,135,6238,24,7,7,7,7,7,7,7,11745,9893,9893,19,19],[2141.41,4.58,5.62,null,null,0.1,2.78,1.99,2.36,1.58,1.76,1.72,1.63,null,86.61,3.61,1.98,1.7],[72.09999999999999,2.25,34.35,null,null,1.07,1.95,1.49,1.75,1.2,1.41,1.35,1.27,null,53.8,2.24,1.16,1.2],[2001,1,1,null,null,-0.7,1,1,1,1,1,1,1,null,0,0,1,1],[2257,8,1008,null,null,3.65,7,7,7,7,7,7,7,null,178.43,7.43,7,7],[256,7,1007,null,null,4.35,6,6,6,6,6,6,6,null,178.43,7.43,6,6],[-0.27,-0.02,28.86,null,null,1.57,0.76,1.56,1.1,2.47,2,2.05,2.32,null,0,0,1.25,2.05],[2.05,1.79,837.79,null,null,4.48,2.33,4.69,3.09,9.050000000000001,6.31,6.61,7.97,null,1.77,1.77,4.18,6.99]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>name<\/th>\n      <th>n<\/th>\n      <th>missing<\/th>\n      <th>unique<\/th>\n      <th>mean<\/th>\n      <th>sd<\/th>\n      <th>min<\/th>\n      <th>max<\/th>\n      <th>range<\/th>\n      <th>skew<\/th>\n      <th>kurt<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6,7,8,9,10,11]},{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"name","targets":1},{"name":"n","targets":2},{"name":"missing","targets":3},{"name":"unique","targets":4},{"name":"mean","targets":5},{"name":"sd","targets":6},{"name":"min","targets":7},{"name":"max","targets":8},{"name":"range","targets":9},{"name":"skew","targets":10},{"name":"kurt","targets":11}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -428,52 +432,42 @@ Note
 <div class="cell">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctJuliaSetup</span>(<span class="at">threads =</span> <span class="dv">10</span>, <span class="at">force =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Helper functions used for both final models. Discrete-time effects are computed at the population mean, standardised, over intervals of 0–12 hours (<code>time_hour</code> is the time unit).</p>
+<p>Settings and helpers used for both final models. All discrete-time effects are computed at the population mean and <strong>standardised</strong> (by the model-implied stationary SDs), over intervals of 0–12 hours (<code>time_hour</code> is the time unit). Cross-lagged plots share one y-axis (<code>cr_ylim</code>) so they can be compared directly.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>dt_times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="at">by =</span> <span class="fl">0.1</span>)   <span class="co"># time intervals (hours)</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>dt_nsamp <span class="ot">&lt;-</span> <span class="dv">1000</span>                   <span class="co"># posterior draws used for discrete-time curves</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ctModelImprove() returns a list with $fit; a plain fit passes through</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>get_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="cf">if</span> (<span class="fu">inherits</span>(x, <span class="st">"ctModelImprove"</span>)) x<span class="sc">$</span>fit <span class="cf">else</span> x</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Discrete-time coefficients (array of class ctDiscretePars)</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>get_discrete <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, <span class="at">times =</span> dt_times, <span class="at">nsamples =</span> dt_nsamp) {</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ctDiscretePars</span>(</span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    fit,</span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">times       =</span> times,</span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">nsamples    =</span> nsamples,</span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">standardise =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot        =</span> <span class="cn">FALSE</span></span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Peak, time of peak, half-life, and area under each curve: median [95% CrI]</span></span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>peak_table <span class="ot">&lt;-</span> <span class="cf">function</span>(dp) {</span>
-<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>(dp) <span class="sc">%&gt;%</span></span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">effect =</span> <span class="fu">paste0</span>(col, <span class="st">" → "</span>, row),</span>
-<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">type   =</span> <span class="fu">if_else</span>(row <span class="sc">==</span> col, <span class="st">"Autoregressive"</span>, <span class="st">"Cross-lagged"</span>),</span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">value  =</span> <span class="fu">sprintf</span>(<span class="st">"%.3f [%.3f, %.3f]"</span>, <span class="st">`</span><span class="at">50%</span><span class="st">`</span>, <span class="st">`</span><span class="at">2.5%</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5%</span><span class="st">`</span>)</span>
-<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span></span>
-<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(type, effect, quantity, value, beyond) <span class="sc">%&gt;%</span></span>
-<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(type, effect) <span class="sc">%&gt;%</span></span>
-<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> beyond[quantity <span class="sc">==</span> <span class="st">"halftime"</span>]) <span class="sc">%&gt;%</span></span>
-<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>beyond) <span class="sc">%&gt;%</span></span>
-<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> quantity, <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
-<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(halftime_beyond, <span class="at">.after =</span> halftime) <span class="sc">%&gt;%</span></span>
-<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> scales<span class="sc">::</span><span class="fu">percent</span>(halftime_beyond, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(type, effect) <span class="sc">%&gt;%</span></span>
-<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
-<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect type</span><span class="st">`</span>            <span class="ot">=</span> type,</span>
-<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect (from → to)</span><span class="st">`</span> <span class="ot">=</span> effect,</span>
-<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak</span><span class="st">`</span>                   <span class="ot">=</span> peak,</span>
-<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak time (h)</span><span class="st">`</span>          <span class="ot">=</span> peaktime,</span>
-<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Half-life (h)</span><span class="st">`</span>          <span class="ot">=</span> halftime,</span>
-<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">% draws not halved</span><span class="st">`</span>     <span class="ot">=</span> halftime_beyond,</span>
-<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Area (0–12 h)</span><span class="st">`</span>     <span class="ot">=</span> area</span>
-<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>cr_ylim  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.15</span>, <span class="fl">0.30</span>)         <span class="co"># shared y-axis for all cross-lagged plots; adjust after a first look</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co"># ctModelImprove() returns a list with $fit; a plain fit passes through</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>get_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="cf">if</span> (<span class="fu">inherits</span>(x, <span class="st">"ctModelImprove"</span>)) x<span class="sc">$</span>fit <span class="cf">else</span> x</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Peak, time of peak, half-life, and area under each curve: median [95% CrI]</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>peak_table <span class="ot">&lt;-</span> <span class="cf">function</span>(dp) {</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>(dp) <span class="sc">%&gt;%</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">effect =</span> <span class="fu">paste0</span>(col, <span class="st">" → "</span>, row),</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">type   =</span> <span class="fu">if_else</span>(row <span class="sc">==</span> col, <span class="st">"Autoregressive"</span>, <span class="st">"Cross-lagged"</span>),</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">value  =</span> <span class="fu">sprintf</span>(<span class="st">"%.3f [%.3f, %.3f]"</span>, <span class="st">`</span><span class="at">50%</span><span class="st">`</span>, <span class="st">`</span><span class="at">2.5%</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5%</span><span class="st">`</span>)</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(type, effect, quantity, value, beyond) <span class="sc">%&gt;%</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(type, effect) <span class="sc">%&gt;%</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> beyond[quantity <span class="sc">==</span> <span class="st">"halftime"</span>]) <span class="sc">%&gt;%</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>beyond) <span class="sc">%&gt;%</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> quantity, <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">relocate</span>(halftime_beyond, <span class="at">.after =</span> halftime) <span class="sc">%&gt;%</span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">halftime_beyond =</span> scales<span class="sc">::</span><span class="fu">percent</span>(halftime_beyond, <span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(type, effect) <span class="sc">%&gt;%</span></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rename</span>(</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect type</span><span class="st">`</span>            <span class="ot">=</span> type,</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Effect (from → to)</span><span class="st">`</span> <span class="ot">=</span> effect,</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak</span><span class="st">`</span>                   <span class="ot">=</span> peak,</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Peak time (h)</span><span class="st">`</span>          <span class="ot">=</span> peaktime,</span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Half-life (h)</span><span class="st">`</span>          <span class="ot">=</span> halftime,</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">% draws not halved</span><span class="st">`</span>     <span class="ot">=</span> halftime_beyond,</span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>      <span class="st">`</span><span class="at">Area (0–12 h)</span><span class="st">`</span>     <span class="ot">=</span> area</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1130,12 +1124,18 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="discrete-time-effects" class="level3">
 <h3 class="anchored" data-anchor-id="discrete-time-effects">Discrete-Time Effects</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_dp <span class="ot">&lt;-</span> <span class="fu">get_discrete</span>(ssit_dis_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>ssit_dis_dp <span class="ot">&lt;-</span> <span class="fu">ctDiscretePars</span>(</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  ssit_dis_me_samp,</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">times       =</span> dt_times,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsamples    =</span> dt_nsamp,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">standardise =</span> <span class="cn">TRUE</span>,   <span class="co"># standardised by stationary SDs</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot        =</span> <span class="cn">FALSE</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="all-effects" class="level4">
 <h4 class="anchored" data-anchor-id="all-effects">All Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp) <span class="sc">+</span></span>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>) <span class="sc">+</span></span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Standardised discrete-time effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
@@ -1149,7 +1149,7 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="autoregressive-effects" class="level4">
 <h4 class="anchored" data-anchor-id="autoregressive-effects">Autoregressive Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"AR"</span>) <span class="sc">+</span></span>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"AR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>) <span class="sc">+</span></span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Autoregressive effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
@@ -1163,8 +1163,8 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="cross-lagged-effects" class="level4">
 <h4 class="anchored" data-anchor-id="cross-lagged-effects">Cross-Lagged Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"CR"</span>) <span class="sc">+</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"CR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>, <span class="at">ylim =</span> cr_ylim) <span class="sc">+</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS: Standardised cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1180,8 +1180,8 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_table</span>(ssit_dis_dp) <span class="sc">%&gt;%</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-dfa85ad17c28f87e062c" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-dfa85ad17c28f87e062c">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["dis → dis","ssit → ssit","dis → ssit","ssit → dis"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.067 [0.008, 0.140]","0.087 [0.022, 0.161]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","1.000 [0.800, 1.200]","1.000 [0.800, 1.200]"],["0.587 [0.384, 0.795]","0.771 [0.612, 0.937]","2.622 [2.103, 3.126]","2.622 [2.103, 3.126]"],["0.0%","0.0%","0.0%","0.0%"],["0.872 [0.577, 1.172]","1.142 [0.902, 1.380]","0.175 [0.023, 0.381]","0.235 [0.061, 0.435]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-affa1fbb5adab81bf4d0" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-affa1fbb5adab81bf4d0">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["dis → dis","ssit → ssit","dis → ssit","ssit → dis"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.067 [0.008, 0.140]","0.087 [0.022, 0.161]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","1.000 [0.800, 1.200]","1.000 [0.800, 1.200]"],["0.587 [0.384, 0.795]","0.771 [0.612, 0.937]","2.622 [2.103, 3.126]","2.622 [2.103, 3.126]"],["0.0%","0.0%","0.0%","0.0%"],["0.872 [0.577, 1.172]","1.142 [0.902, 1.380]","0.175 [0.023, 0.381]","0.235 [0.061, 0.435]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -1647,12 +1647,18 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="discrete-time-effects-1" class="level3">
 <h3 class="anchored" data-anchor-id="discrete-time-effects-1">Discrete-Time Effects</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ssit_na_dp <span class="ot">&lt;-</span> <span class="fu">get_discrete</span>(ssit_na_me_samp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ssit_na_dp <span class="ot">&lt;-</span> <span class="fu">ctDiscretePars</span>(</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  ssit_na_me_samp,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">times       =</span> dt_times,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsamples    =</span> dt_nsamp,</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">standardise =</span> <span class="cn">TRUE</span>,   <span class="co"># standardised by stationary SDs</span></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot        =</span> <span class="cn">FALSE</span></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="all-effects-1" class="level4">
 <h4 class="anchored" data-anchor-id="all-effects-1">All Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp) <span class="sc">+</span></span>
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>) <span class="sc">+</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Standardised discrete-time effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
@@ -1666,7 +1672,7 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="autoregressive-effects-1" class="level4">
 <h4 class="anchored" data-anchor-id="autoregressive-effects-1">Autoregressive Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"AR"</span>) <span class="sc">+</span></span>
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"AR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>) <span class="sc">+</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Autoregressive effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
@@ -1680,8 +1686,8 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <section id="cross-lagged-effects-1" class="level4">
 <h4 class="anchored" data-anchor-id="cross-lagged-effects-1">Cross-Lagged Effects</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"CR"</span>) <span class="sc">+</span></span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"CR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>, <span class="at">ylim =</span> cr_ylim) <span class="sc">+</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA: Standardised cross-lagged effects"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1697,8 +1703,8 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 <div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_table</span>(ssit_na_dp) <span class="sc">%&gt;%</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-8f2a707565f7c5eb9dd3" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-8f2a707565f7c5eb9dd3">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["na → na","ssit → ssit","na → ssit","ssit → na"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["0.570 [0.432, 0.734]","0.701 [0.553, 0.873]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.911 [0.708, 1.153]","1.108 [0.889, 1.353]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-20427e9fd34283110d47" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-20427e9fd34283110d47">{"x":{"filter":"none","vertical":false,"data":[["Autoregressive","Autoregressive","Cross-lagged","Cross-lagged"],["na → na","ssit → ssit","na → ssit","ssit → na"],["1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["0.000 [0.000, 0.000]","0.000 [0.000, 0.000]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["0.570 [0.432, 0.734]","0.701 [0.553, 0.873]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.911 [0.708, 1.153]","1.108 [0.889, 1.353]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Effect type","targets":0},{"name":"Effect (from → to)","targets":1},{"name":"Peak","targets":2},{"name":"Peak time (h)","targets":3},{"name":"Half-life (h)","targets":4},{"name":"% draws not halved","targets":5},{"name":"Area (0–12 h)","targets":6}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -1706,20 +1712,39 @@ Note: Julia backend; intervals from posterior draws (NUTS through a learnt map)
 </section>
 <section id="comparing-the-two-models" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-the-two-models">Comparing the Two Models</h2>
-<p>Side-by-side peak cross-lagged effects of stressful situations.</p>
+<section id="standardised-cross-lagged-effects" class="level3">
+<h3 class="anchored" data-anchor-id="standardised-cross-lagged-effects">Standardised Cross-Lagged Effects</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-DIS</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_dis_dp),</span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-NA</span><span class="st">`</span>  <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_na_dp),</span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"Model"</span></span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="st">`</span><span class="at">Effect type</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Cross-lagged"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>(<span class="fu">ctDiscreteParsPlot</span>(ssit_dis_dp, <span class="at">indices =</span> <span class="st">"CR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>, <span class="at">ylim =</span> cr_ylim) <span class="sc">+</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-DIS"</span>)) <span class="sc">+</span></span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>(<span class="fu">ctDiscreteParsPlot</span>(ssit_na_dp, <span class="at">indices =</span> <span class="st">"CR"</span>, <span class="at">ylab =</span> <span class="st">"Standardised coefficient"</span>, <span class="at">ylim =</span> cr_ylim) <span class="sc">+</span></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SSIT-NA"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-957f5ff1e1f7e0db5c29" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-957f5ff1e1f7e0db5c29">{"x":{"filter":"none","vertical":false,"data":[["SSIT-DIS","SSIT-DIS","SSIT-NA","SSIT-NA"],["Cross-lagged","Cross-lagged","Cross-lagged","Cross-lagged"],["dis → ssit","ssit → dis","na → ssit","ssit → na"],["0.067 [0.008, 0.140]","0.087 [0.022, 0.161]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["1.000 [0.800, 1.200]","1.000 [0.800, 1.200]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["2.622 [2.103, 3.126]","2.622 [2.103, 3.126]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.175 [0.023, 0.381]","0.235 [0.061, 0.435]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Model<\/th>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Model","targets":0},{"name":"Effect type","targets":1},{"name":"Effect (from → to)","targets":2},{"name":"Peak","targets":3},{"name":"Peak time (h)","targets":4},{"name":"Half-life (h)","targets":5},{"name":"% draws not halved","targets":6},{"name":"Area (0–12 h)","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div>
+<figure class="figure">
+<p><img src="analysis_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" width="960"></p>
+</figure>
 </div>
 </div>
+</div>
+</section>
+<section id="peak-cross-lagged-effects" class="level3">
+<h3 class="anchored" data-anchor-id="peak-cross-lagged-effects">Peak Cross-Lagged Effects</h3>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-DIS</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_dis_dp),</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">SSIT-NA</span><span class="st">`</span>  <span class="ot">=</span> <span class="fu">peak_table</span>(ssit_na_dp),</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"Model"</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="st">`</span><span class="at">Effect type</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Cross-lagged"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  DT<span class="sc">::</span><span class="fu">datatable</span>(<span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">"t"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-84ccc6a741b8fa18bc4a" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-84ccc6a741b8fa18bc4a">{"x":{"filter":"none","vertical":false,"data":[["SSIT-DIS","SSIT-DIS","SSIT-NA","SSIT-NA"],["Cross-lagged","Cross-lagged","Cross-lagged","Cross-lagged"],["dis → ssit","ssit → dis","na → ssit","ssit → na"],["0.067 [0.008, 0.140]","0.087 [0.022, 0.161]","0.106 [0.047, 0.166]","0.186 [0.120, 0.265]"],["1.000 [0.800, 1.200]","1.000 [0.800, 1.200]","0.900 [0.800, 1.000]","0.900 [0.800, 1.000]"],["2.622 [2.103, 3.126]","2.622 [2.103, 3.126]","2.548 [2.191, 2.928]","2.548 [2.191, 2.928]"],["0.0%","0.0%","0.0%","0.0%"],["0.175 [0.023, 0.381]","0.235 [0.061, 0.435]","0.280 [0.123, 0.457]","0.493 [0.320, 0.725]"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Model<\/th>\n      <th>Effect type<\/th>\n      <th>Effect (from → to)<\/th>\n      <th>Peak<\/th>\n      <th>Peak time (h)<\/th>\n      <th>Half-life (h)<\/th>\n      <th>% draws not halved<\/th>\n      <th>Area (0–12 h)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","columnDefs":[{"name":"Model","targets":0},{"name":"Effect type","targets":1},{"name":"Effect (from → to)","targets":2},{"name":"Peak","targets":3},{"name":"Peak time (h)","targets":4},{"name":"Half-life (h)","targets":5},{"name":"% draws not halved","targets":6},{"name":"Area (0–12 h)","targets":7}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
 </section>
 </section>
 
