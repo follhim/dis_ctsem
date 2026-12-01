@@ -14,7 +14,7 @@ execute:
 # remotes::install_github('cdriveraus/ctsem', force = T)
 # ctJuliaInstall()
 pacman::p_load(tidyverse, haven, ctsem, ntfy)
-Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9")  # same topic you subscribed to in the phone app
+Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9") 
 ```
 
 ## Import Raw Dataset
@@ -143,6 +143,34 @@ tidySEM::descriptives(data) %>%
   DT::datatable()
 ```
 
+## Within- and Between-Person Correlations
+
+Upper triangle = within-person, lower triangle = between-person; **bold** = *p* < .05. Change `vars`, `labels`, or `group` to use other variables. 
+
+```{r}
+pacman::p_load(psych, openxlsx, gt)
+source("R/within_between_cor.R")
+
+wb_cor <- within_between_cor(
+  data   = data,
+  vars   = c("esm25", "esm_na", "esm_dis"),
+  group  = "id",
+  labels = c("Stressful situations", "Negative affect", "Disorganized experiences"),
+  file   = "table/within_between_cor.xlsx"
+)
+
+# Display: bold significant cells
+disp <- wb_cor$table
+for (j in seq_len(ncol(wb_cor$sig))) {
+  disp[[j + 1]] <- ifelse(wb_cor$sig[, j], paste0("**", disp[[j + 1]], "**"), disp[[j + 1]])
+}
+disp %>%
+  gt() %>%
+  fmt_markdown(columns = -Variable) %>%
+  cols_align("center", columns = -Variable) %>%
+  tab_source_note(md(wb_cor$note))
+```
+
 # Visualization
 
 ```{r}
@@ -198,17 +226,17 @@ bar_pct(data, esm25)
 ctJuliaSetup(threads = 10, force = TRUE)
 ```
 
-Settings and helpers used for both final models. All discrete-time effects are computed at the population mean and **standardised** (by the model-implied stationary SDs), over intervals of 0–12 hours (`time_hour` is the time unit). Cross-lagged plots share one y-axis (`cr_ylim`) so they can be compared directly.
-
 ```{r}
-dt_times <- seq(0, 12, by = 0.1)   # time intervals (hours)
+#| code-fold: true
+library(patchwork)
+dt_times <- seq(0, 12, by = 0.1)   # default time intervals (hours); each model chunk sets its own
 dt_nsamp <- 1000                   # posterior draws used for discrete-time curves
 cr_ylim  <- c(-0.15, 0.30)         # shared y-axis for all cross-lagged plots; adjust after a first look
 
 # ctModelImprove() returns a list with $fit; a plain fit passes through
 get_fit <- function(x) if (inherits(x, "ctModelImprove")) x$fit else x
 
-# Peak, time of peak, half-life, and area under each curve: median [95% CrI]
+# Peak, time of peak, and half-life of each curve: median [95% CrI]
 peak_table <- function(dp) {
   summary(dp) %>%
     mutate(
@@ -216,30 +244,51 @@ peak_table <- function(dp) {
       type   = if_else(row == col, "Autoregressive", "Cross-lagged"),
       value  = sprintf("%.3f [%.3f, %.3f]", `50%`, `2.5%`, `97.5%`)
     ) %>%
-    select(type, effect, quantity, value, beyond) %>%
-    group_by(type, effect) %>%
-    mutate(halftime_beyond = beyond[quantity == "halftime"]) %>%
-    ungroup() %>%
-    select(-beyond) %>%
+    filter(quantity != "area") %>%
+    select(type, effect, quantity, value) %>%
     pivot_wider(names_from = quantity, values_from = value) %>%
-    relocate(halftime_beyond, .after = halftime) %>%
-    mutate(halftime_beyond = scales::percent(halftime_beyond, accuracy = 0.1)) %>%
     arrange(type, effect) %>%
     rename(
       `Effect type`            = type,
       `Effect (from → to)` = effect,
       `Peak`                   = peak,
       `Peak time (h)`          = peaktime,
-      `Half-life (h)`          = halftime,
-      `% draws not halved`     = halftime_beyond,
-      `Area (0–12 h)`     = area
+      `Half-life (h)`          = halftime
     )
+}
+
+# Legend labels "X -> Y". ctsem names each curve "row.col" = effect of col on row;
+# `labels` maps latent names to display names, e.g. c(ssit = "Stress", na = "NA").
+effect_labeller <- function(labels = NULL) {
+  lab <- function(z) if (!is.null(labels) && z %in% names(labels)) labels[[z]] else z
+  function(x) vapply(strsplit(as.character(x), ".", fixed = TRUE),
+                     function(p) paste0(lab(p[2]), " \u2192 ", lab(p[1])), character(1))
+}
+
+# One panel of discrete-time curves
+#   indices: "AR", "CR" or "all";  xlim/ylim: zoom (NULL = full range)
+plot_effects <- function(dp, indices = "all", labels = NULL, xlim = NULL, ylim = NULL,
+                         title = NULL, ylab = "Standardised coefficient",
+                         xlab = "Time interval (hours)") {
+  ctDiscreteParsPlot(dp, indices = indices) +
+    scale_colour_discrete(labels = effect_labeller(labels), aesthetics = c("colour", "fill")) +
+    coord_cartesian(xlim = xlim, ylim = ylim) +
+    labs(title = title, subtitle = NULL, x = xlab, y = ylab,
+         colour = NULL, fill = NULL) +
+    guides(colour = guide_legend(ncol = 1), fill = guide_legend(ncol = 1)) +
+    theme(legend.position = "bottom",          # keep long "X -> Y" labels from squeezing the panel
+          legend.justification = "left",
+          plot.title = element_text(size = 12))
+}
+
+# Two panels: autoregressive (left) | cross-lagged (right), no titles
+plot_ar_cr <- function(dp, labels = NULL, xlim = NULL, cr_ylim = NULL) {
+  p_ar <- plot_effects(dp, "AR", labels, xlim)
+  p_cr <- plot_effects(dp, "CR", labels, xlim, ylim = cr_ylim)
+  p_ar | p_cr
 }
 ```
 
-:::callout-note
-**Reading the peak table.** `Peak` is the standardised coefficient of largest magnitude across intervals; `Peak time` is the interval (hours) where it occurs; `Half-life` is when the effect falls to half its peak (`% draws not halved` = share of draws where that doesn't happen within 12 h); `Area` is the cumulative effect across 0–12 h. Values are posterior medians [95% CrI].
-:::
 
 ## Model 1: Stressful Situations and Disorganized Experiences (SSIT-DIS)
 
@@ -247,7 +296,7 @@ peak_table <- function(dp) {
 
 ```{r}
 ssit_dis_me_mod <- ctModelLavaan('
-  # Measurement: one censored indicator per process (loading fixed to 1)
+  # Measurement: 
   ssit =~ esm25
   dis  =~ esm_dis
   esm25  ~~ 0*esm25
@@ -300,10 +349,6 @@ ssit_dis_me_mod$pars %>%
 
 ### Model Estimation
 
-:::callout-note
-Not run when rendering. Fitted objects are saved to `model_objects/` and read in below.
-:::
-
 ```{r}
 #| eval: false
 # 1. Optimise
@@ -345,26 +390,6 @@ ssit_dis_me_samp    <- readRDS("model_objects/ssit_dis_me_samp.rds")
 
 ### Results
 
-#### Initial Optimised Model
-
-```{r}
-summary(ssit_dis_me_op)
-```
-
-#### Model Reduction (`ctModelImprove`)
-
-What was reduced or removed:
-
-```{r}
-ssit_dis_me_op_imp
-```
-
-```{r}
-summary(get_fit(ssit_dis_me_op_imp))
-```
-
-#### Final Model (Sampled)
-
 ```{r}
 summary(ssit_dis_me_samp)
 ```
@@ -372,36 +397,27 @@ summary(ssit_dis_me_samp)
 ### Discrete-Time Effects
 
 ```{r}
+dis_times <- seq(0, 12, by = 0.1)   # time intervals to compute (hours); also sets peak-table range
+
 ssit_dis_dp <- ctDiscretePars(
   ssit_dis_me_samp,
-  times       = dt_times,
+  times       = dis_times,
   nsamples    = dt_nsamp,
-  standardise = TRUE,   # standardised by stationary SDs
+  standardise = TRUE,   
   plot        = FALSE
 )
 ```
 
-#### All Effects
+#### Effect Curves
 
 ```{r}
-#| fig-width: 9
-#| fig-height: 6
-ctDiscreteParsPlot(ssit_dis_dp, ylab = "Standardised coefficient") +
-  labs(title = "SSIT-DIS: Standardised discrete-time effects")
-```
-
-#### Autoregressive Effects
-
-```{r}
-ctDiscreteParsPlot(ssit_dis_dp, indices = "AR", ylab = "Standardised coefficient") +
-  labs(title = "SSIT-DIS: Autoregressive effects")
-```
-
-#### Cross-Lagged Effects
-
-```{r}
-ctDiscreteParsPlot(ssit_dis_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
-  labs(title = "SSIT-DIS: Standardised cross-lagged effects")
+#| fig-width: 10
+#| fig-height: 5.5
+plot_ar_cr(
+  ssit_dis_dp,
+  labels  = c(ssit = "Stress", dis = "Disorganized experiences"),   # legend: "X → Y"
+  xlim    = c(0, 12)        # time range shown (hours)
+)
 ```
 
 #### Peak Effects
@@ -470,10 +486,6 @@ ssit_na_me_mod$pars %>%
 
 ### Model Estimation
 
-:::callout-note
-Not run when rendering. Fitted objects are saved to `model_objects/` and read in below.
-:::
-
 ```{r}
 #| eval: false
 # 1. Optimise
@@ -511,51 +523,30 @@ ssit_na_me_samp  <- readRDS("model_objects/ssit_na_me_samp.rds")
 
 ### Results
 
-#### Optimised Model
-
-```{r}
-summary(ssit_na_me_op)
-```
-
-#### Final Model (Sampled)
-
-```{r}
-summary(ssit_na_me_samp)
-```
-
 ### Discrete-Time Effects
 
 ```{r}
+na_times <- seq(0, 12, by = 0.1)   # time intervals to compute (hours); also sets peak-table range
+
 ssit_na_dp <- ctDiscretePars(
   ssit_na_me_samp,
-  times       = dt_times,
+  times       = na_times,
   nsamples    = dt_nsamp,
-  standardise = TRUE,   # standardised by stationary SDs
+  standardise = TRUE,   
   plot        = FALSE
 )
 ```
 
-#### All Effects
+#### Effect Curves
 
 ```{r}
-#| fig-width: 9
-#| fig-height: 6
-ctDiscreteParsPlot(ssit_na_dp, ylab = "Standardised coefficient") +
-  labs(title = "SSIT-NA: Standardised discrete-time effects")
-```
-
-#### Autoregressive Effects
-
-```{r}
-ctDiscreteParsPlot(ssit_na_dp, indices = "AR", ylab = "Standardised coefficient") +
-  labs(title = "SSIT-NA: Autoregressive effects")
-```
-
-#### Cross-Lagged Effects
-
-```{r}
-ctDiscreteParsPlot(ssit_na_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
-  labs(title = "SSIT-NA: Standardised cross-lagged effects")
+#| fig-width: 10
+#| fig-height: 5.5
+plot_ar_cr(
+  ssit_na_dp,
+  labels  = c(ssit = "Stress", na = "Negative affect"),   # legend: "X → Y"
+  xlim    = c(0, 12)        # time range shown (hours)
+)
 ```
 
 #### Peak Effects
@@ -571,12 +562,15 @@ peak_table(ssit_na_dp) %>%
 
 ```{r}
 #| fig-width: 10
-#| fig-height: 5
-library(patchwork)
-(ctDiscreteParsPlot(ssit_dis_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
-   labs(title = "SSIT-DIS")) +
-(ctDiscreteParsPlot(ssit_na_dp, indices = "CR", ylab = "Standardised coefficient", ylim = cr_ylim) +
-   labs(title = "SSIT-NA"))
+#| fig-height: 5.5
+cmp_xlim <- c(0, 12)   # time range shown (hours)
+
+plot_effects(ssit_dis_dp, "CR",
+             labels = c(ssit = "Stress", dis = "Disorganized experiences"),
+             xlim = cmp_xlim, ylim = cr_ylim) +
+plot_effects(ssit_na_dp, "CR",
+             labels = c(ssit = "Stress", na = "Negative affect"),
+             xlim = cmp_xlim, ylim = cr_ylim)
 ```
 
 ### Peak Cross-Lagged Effects
@@ -589,4 +583,198 @@ bind_rows(
 ) %>%
   filter(`Effect type` == "Cross-lagged") %>%
   DT::datatable(rownames = FALSE, options = list(dom = "t"))
+```
+
+# Results Table
+
+```{r}
+#| code-fold: true
+pacman::p_load(gt)
+
+ci_tbl <- function(est = NA_real_, lo = NA_real_, hi = NA_real_) tibble(est, lo, hi)
+
+# from popmeans / popsd / rawpopcorr / tipreds (rownames = parameter names)
+pull_par <- function(df, name) {
+  if (is.null(df) || !name %in% rownames(df)) return(ci_tbl())
+  ci_tbl(df[name, "mean"], df[name, "2.5%"], df[name, "97.5%"])
+}
+# raw correlations are stored once, as "a__b" or "b__a"
+pull_cor <- function(df, a, b) {
+  nm <- intersect(c(paste0(a, "__", b), paste0(b, "__", a)), rownames(df))
+  if (!length(nm)) return(ci_tbl())
+  pull_par(df, nm[1])
+}
+# from parmatrices (matrix, row, col)
+pull_mat <- function(pm, mat, r, c) {
+  x <- pm[pm$matrix == mat & as.character(pm$row) == r & as.character(pm$col) == c, ]
+  if (!nrow(x)) return(ci_tbl())
+  ci_tbl(x$Mean[1], x$`2.5%`[1], x$`97.5%`[1])
+}
+# from summary(ctDiscretePars)
+pull_dt <- function(pk, to, from, q) {
+  x <- pk[pk$row == to & pk$col == from & pk$quantity == q, ]
+  if (!nrow(x)) return(ci_tbl())
+  ci_tbl(x$mean[1], x$`2.5%`[1], x$`97.5%`[1])
+}
+
+# One model -> long table of rows. y = outcome latent name ("dis" or "na").
+# Latent order is c("ssit", y): index 1 = stress, 2 = outcome.
+ct_rows <- function(fit, dp, y) {
+  s  <- summary(fit)
+  pm <- s$parmatrices
+  pk <- summary(dp)
+  row <- function(section, label, x, test0 = TRUE)
+    bind_cols(tibble(section = section, label = label, test0 = test0), x)
+
+  bind_rows(
+    # ---- Within-person: continuous-time drift (per hour) ----
+    row("Within-person dynamics (continuous-time drift, per hour)", "Stress autoregression",          pull_mat(pm, "DRIFT", "1", "1"), FALSE),
+    row("Within-person dynamics (continuous-time drift, per hour)", "Outcome autoregression",         pull_mat(pm, "DRIFT", "2", "2"), FALSE),
+    row("Within-person dynamics (continuous-time drift, per hour)", "Stress → Outcome",          pull_mat(pm, "DRIFT", "2", "1")),
+    row("Within-person dynamics (continuous-time drift, per hour)", "Outcome → Stress",          pull_mat(pm, "DRIFT", "1", "2")),
+    row("Within-person dynamics (continuous-time drift, per hour)", "Diffusion correlation (shared shocks)", pull_mat(pm, "DIFFUSIONcor", "2", "1")),
+    # ---- Within-person: standardised discrete-time peaks ----
+    row("Within-person dynamics (standardised discrete-time)", "Peak Stress → Outcome",         pull_dt(pk, y, "ssit", "peak")),
+    row("Within-person dynamics (standardised discrete-time)", "  Time of peak (h)",                 pull_dt(pk, y, "ssit", "peaktime"), FALSE),
+    row("Within-person dynamics (standardised discrete-time)", "Peak Outcome → Stress",         pull_dt(pk, "ssit", y, "peak")),
+    row("Within-person dynamics (standardised discrete-time)", "  Time of peak (h)",                 pull_dt(pk, "ssit", y, "peaktime"), FALSE),
+    # ---- Moderation: zdis on drift ----
+    row("Moderation by disorganized schizotypy (zdis → drift)", "Stress autoregression",        pull_par(s$tipreds, "tip_zdis_ssit_ssit")),
+    row("Moderation by disorganized schizotypy (zdis → drift)", "Outcome autoregression",       pull_par(s$tipreds, paste0("tip_zdis_", y, "_", y))),
+    row("Moderation by disorganized schizotypy (zdis → drift)", "Stress → Outcome",        pull_par(s$tipreds, paste0("tip_zdis_", y, "_ssit"))),
+    row("Moderation by disorganized schizotypy (zdis → drift)", "Outcome → Stress",        pull_par(s$tipreds, paste0("tip_zdis_ssit_", y))),
+    # ---- Between-person: levels ----
+    row("Between-person associations", "zdis → mean stress",                                    pull_par(s$tipreds, "tip_zdis_mm_esm25")),
+    row("Between-person associations", "zdis → mean outcome",                                   pull_par(s$tipreds, paste0("tip_zdis_mm_esm_", y))),
+    row("Between-person associations", "Mean stress ↔ mean outcome (r)",                        pull_cor(s$rawpopcorr, "mm_esm25", paste0("mm_esm_", y))),
+    row("Between-person associations", "Stress → Outcome effect ↔ mean stress (r)",        pull_cor(s$rawpopcorr, paste0(y, "_ssit"), "mm_esm25")),
+    row("Between-person associations", "Stress → Outcome effect ↔ mean outcome (r)",       pull_cor(s$rawpopcorr, paste0(y, "_ssit"), paste0("mm_esm_", y))),
+    # ---- Between-person: heterogeneity ----
+    row("Between-person heterogeneity (random-effect SD)", "Stress → Outcome",                  pull_par(s$popsd, paste0(y, "_ssit")), FALSE),
+    row("Between-person heterogeneity (random-effect SD)", "Outcome → Stress",                  pull_par(s$popsd, paste0("ssit_", y)), FALSE),
+    row("Between-person heterogeneity (random-effect SD)", "Stress autoregression",                  pull_par(s$popsd, "ssit_ssit"), FALSE),
+    row("Between-person heterogeneity (random-effect SD)", "Outcome autoregression",                 pull_par(s$popsd, paste0(y, "_", y)), FALSE)
+  ) %>%
+    mutate(order = row_number())
+}
+
+results_long <- bind_rows(
+  `Disorganized experiences` = ct_rows(ssit_dis_me_samp, ssit_dis_dp, "dis"),
+  `Negative affect`          = ct_rows(ssit_na_me_samp,  ssit_na_dp,  "na"),
+  .id = "model"
+) %>%
+  mutate(
+    sig   = test0 & !is.na(lo) & (lo > 0 | hi < 0),
+    value = case_when(
+      is.na(est) ~ "—",
+      sig        ~ sprintf("**%.2f [%.2f, %.2f]**", est, lo, hi),
+      TRUE       ~ sprintf("%.2f [%.2f, %.2f]", est, lo, hi)
+    )
+  )
+
+results_wide <- results_long %>%
+  select(order, section, label, model, value) %>%
+  pivot_wider(names_from = model, values_from = value) %>%
+  arrange(order) %>%
+  select(-order)
+
+results_wide %>%
+  gt(groupname_col = "section", rowname_col = "label") %>%
+  fmt_markdown(columns = everything()) %>%
+  tab_spanner(label = "Stressful situations with …",
+              columns = c(`Disorganized experiences`, `Negative affect`)) %>%
+  tab_header(title = "Within- and Between-Person Dynamics of Stressful Situations") %>%
+  tab_source_note(md(paste(
+    "*Note.* Posterior mean [95% credible interval]. Bold = interval excludes 0.",
+    "Drift effects are continuous-time rates per hour; discrete-time peaks are standardised",
+    "and computed at the population mean over 0–12 h. zdis = disorganized schizotypy (z).",
+    "Between-person correlations are among the models' random effects, on the raw (unconstrained) scale."
+  ))) %>%
+  tab_options(row_group.font.weight = "bold")
+```
+
+## Export to Excel
+
+```{r}
+#| code-fold: true
+pacman::p_load(openxlsx)
+dir.create("table", showWarnings = FALSE)
+
+models <- c("Disorganized experiences", "Negative affect")
+
+xl_src <- results_long %>%
+  mutate(value = gsub("**", "", value, fixed = TRUE)) %>%
+  select(order, section, label, model, value, sig) %>%
+  pivot_wider(names_from = model, values_from = c(value, sig), names_sep = "|") %>%
+  arrange(order)
+
+# Build rows: one header row per section, then its parameters (indented)
+xl_rows <- list(); is_hdr <- logical(); sig_rows <- list()
+for (sec in unique(xl_src$section)) {
+  xl_rows[[length(xl_rows) + 1]] <- tibble(Parameter = sec, a = "", b = "")
+  is_hdr   <- c(is_hdr, TRUE)
+  sig_rows <- c(sig_rows, list(c(FALSE, FALSE)))
+  d <- filter(xl_src, section == sec)
+  for (i in seq_len(nrow(d))) {
+    xl_rows[[length(xl_rows) + 1]] <- tibble(
+      Parameter = paste0("    ", d$label[i]),
+      a = d[[paste0("value|", models[1])]][i],
+      b = d[[paste0("value|", models[2])]][i]
+    )
+    is_hdr   <- c(is_hdr, FALSE)
+    sig_rows <- c(sig_rows, list(c(isTRUE(d[[paste0("sig|", models[1])]][i]),
+                                   isTRUE(d[[paste0("sig|", models[2])]][i]))))
+  }
+}
+xl_tab  <- bind_rows(xl_rows) %>% setNames(c("Parameter", models))
+sig_mat <- do.call(rbind, sig_rows)
+
+# Workbook
+wb <- createWorkbook()
+sh <- "Table"
+addWorksheet(wb, sh, gridLines = FALSE)
+font <- "Times New Roman"
+st_base   <- createStyle(fontName = font, fontSize = 11)
+st_title  <- createStyle(fontName = font, fontSize = 11, textDecoration = "bold")
+st_sub    <- createStyle(fontName = font, fontSize = 11, textDecoration = "italic")
+st_span   <- createStyle(fontName = font, fontSize = 11, halign = "center", border = "bottom")
+st_head   <- createStyle(fontName = font, fontSize = 11, halign = "center", border = "TopBottom", borderStyle = "thin")
+st_bold   <- createStyle(fontName = font, fontSize = 11, textDecoration = "bold")
+st_center <- createStyle(fontName = font, fontSize = 11, halign = "center")
+st_bottom <- createStyle(border = "bottom")
+st_note   <- createStyle(fontName = font, fontSize = 11, wrapText = TRUE, valign = "top")
+
+writeData(wb, sh, "Table X", startRow = 1)
+writeData(wb, sh, "Within- and Between-Person Dynamics of Stressful Situations", startRow = 2)
+writeData(wb, sh, t(c("", "Stressful situations with …", "")), startRow = 4, colNames = FALSE)
+mergeCells(wb, sh, cols = 2:3, rows = 4)
+writeData(wb, sh, xl_tab, startRow = 5, headerStyle = st_head)
+
+first <- 6; last <- first + nrow(xl_tab) - 1
+addStyle(wb, sh, st_title, rows = 1, cols = 1)
+addStyle(wb, sh, st_sub,   rows = 2, cols = 1)
+addStyle(wb, sh, st_span,  rows = 4, cols = 2:3, gridExpand = TRUE)
+addStyle(wb, sh, st_base,   rows = first:last, cols = 1,   gridExpand = TRUE)
+addStyle(wb, sh, st_center, rows = first:last, cols = 2:3, gridExpand = TRUE)
+addStyle(wb, sh, st_bold, rows = first - 1 + which(is_hdr), cols = 1, gridExpand = TRUE, stack = TRUE)
+for (j in 1:2) {
+  r <- first - 1 + which(sig_mat[, j])
+  if (length(r)) addStyle(wb, sh, st_bold, rows = r, cols = j + 1, stack = TRUE)
+}
+addStyle(wb, sh, st_bottom, rows = last, cols = 1:3, gridExpand = TRUE, stack = TRUE)
+
+note <- paste(
+  "Note. Posterior mean [95% credible interval]. Bold values indicate intervals that exclude 0",
+  "(not applied to autoregressions, peak times, or SDs). Drift effects are continuous-time rates per hour;",
+  "discrete-time peaks are standardised and computed at the population mean over 0–12 h.",
+  "zdis = disorganized schizotypy (z). Between-person correlations are among the models' random effects,",
+  "on the raw (unconstrained) scale. — = parameter not in the model."
+)
+writeData(wb, sh, note, startRow = last + 2)
+mergeCells(wb, sh, cols = 1:3, rows = last + 2)
+addStyle(wb, sh, st_note, rows = last + 2, cols = 1)
+setRowHeights(wb, sh, rows = last + 2, heights = 75)
+
+setColWidths(wb, sh, cols = 1:3, widths = c(52, 26, 26))
+saveWorkbook(wb, "table/results_table.xlsx", overwrite = TRUE)
 ```
