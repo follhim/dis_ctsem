@@ -13,20 +13,44 @@ execute:
 ```{r}
 # remotes::install_github('cdriveraus/ctsem', force = T)
 # ctJuliaInstall()
-pacman::p_load(tidyverse, haven, ctsem, ntfy)
+pacman::p_load(tidyverse, ctsem, ntfy)
 Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9") 
 ```
 
 ## Import Raw Dataset
+
+Kemp et al. (2023) pooled ESM data: 693 participants from 3 samples (8 signals/day for up to 8 days).
+Sample 1 is the same sample as the earlier `tk_2020.sav` file. The `.dat` file has no header; column
+names follow the Mplus `NAMES` statement. `-99` (and `-99.00`) = missing.
+
 ```{r}
-org_data <- read_sav("data/tk_2020.sav")
+kemp_names <- c(
+  "id", "sample", "day", "beep", "signal",
+  sprintf("esm%02d", 1:7), "esm09", "esm11", sprintf("esm%02d", 15:29),
+  "esm_psxm", "esm_psxh", "esm_neg", "esm_dis", "esm_pa", "esm_na",
+  "zpos", "zneg", "zdis"
+)
+
+org_data <- read_table(
+  "data/kemp_2023.dat",
+  col_names = kemp_names,
+  col_types = cols(.default = col_double())
+) %>%
+  mutate(across(everything(), ~ na_if(.x, -99)))
+
+stopifnot(ncol(org_data) == 38, n_distinct(org_data$id) == 693)
 data <- org_data
 ```
 
-### Rename Dataset
-```{r}
-names(data) <- tolower(names(data))
-```
+:::callout-important
+**Item numbering differs from `tk_2020.sav`.** In this file the composites are:
+
+- `esm_na` (Negative Affect) = mean of `esm02`, `esm04`, `esm07`
+- `esm_dis` (Disorganized Experiences) = mean of `esm06`, `esm11`, `esm15`
+- Stressful situation = `esm24` (in this file `esm25` is a different, binary 1/2 item)
+
+I found these by matching item means against the composites in the file (checked below).
+:::
 
 ### Subset Dataset
 
@@ -34,103 +58,103 @@ names(data) <- tolower(names(data))
 data <- data %>%
     select(
         # Demo, Markers
-        id, day, beep, date, time,
+        id, sample, day, beep, signal,
         # Disorganized Schizotypy
         zdis,
         # Stressful Situations
-        esm25,
+        esm24,
         # Negative Affect
-        esm02, esm03, esm06,
+        esm02, esm04, esm07, esm_na,
         # Disorganized Experiences
-        esm04, esm07, esm10
+        esm06, esm11, esm15, esm_dis
     )
 ```
 
 ## Create Time Variable
 
-```{r}
-data <- data %>%
-  mutate(
-    datetime = as_datetime(date) + time 
-  ) %>%
-  group_by(id) %>%
-  arrange(datetime, .by_group = TRUE) %>%
-  mutate(
-    time_hour = as.numeric(difftime(datetime, first(datetime), units = "hours"))
-  ) %>%
-  mutate(
-    time_day = as.numeric(difftime(datetime, first(datetime), units = "days"))
-  ) %>%
-  ungroup()
-```
+The file has no timestamps. Signals were sent at random within eight 90-minute blocks between
+about 12:00 and 24:00. In the timestamped Sample 1 (`tk_2020.sav`), median signal times were
+about 12:45 + 1.5 h × (beep − 1). So each signal is placed at the **midpoint of its block**:
 
-### Drop Missing Time
-```{r}
-org_count <- data %>%
-  nrow()
-org_count
-clean_count <- data %>% 
-  filter(!is.na(time_day)) %>%
-  nrow()
-clean_count
+`time = (day − 1) × 24 + 12.75 + 1.5 × (block − 1)` hours
 
-org_count - clean_count
-```
+Day 1 is usually a partial day: participants started in the afternoon or evening, and day-1 beeps
+are numbered from the first signal they received. So partial day-1 beeps are right-aligned to the
+last blocks of the day (e.g., 5 signals on day 1 → blocks 4–8). Rows in the file are *scheduled*
+signals, including missed ones, so the day-1 count is taken before dropping non-responses.
 
-:::callout-note
-We only lost 36 responses, miniscule.
+:::callout-warning
+Because times are approximations, the within-day spacing is a fixed 1.5 h, and each true signal
+time can be up to ~45 min off. Overnight gaps are about 13.5 h. Interpret effects on time scales
+shorter than about 1.5 h with caution.
 :::
 
 ```{r}
-data <- data %>% 
-  filter(!is.na(time_day))
+data <- data %>%
+  group_by(id) %>%
+  mutate(n_day1 = sum(day == 1)) %>%          # scheduled signals on day 1 (incl. missed)
+  ungroup() %>%
+  mutate(
+    block     = if_else(day == 1, beep + pmax(8 - n_day1, 0), beep),
+    clock_hr  = 12.75 + 1.5 * (block - 1),    # approx. time of day (hours)
+    abs_hour  = (day - 1) * 24 + clock_hr
+  )
+```
+
+### Drop Missed Signals
+
+```{r}
+org_count <- nrow(data)
+data <- data %>%
+  filter(!is.na(esm24) | !is.na(esm_na) | !is.na(esm_dis))
+c(scheduled = org_count, completed = nrow(data), missed = org_count - nrow(data))
 ```
 
 ```{r}
 data <- data %>%
   group_by(id) %>%
-  mutate(time_day = time_day + (ave(time_day, time_day, FUN = seq_along) - 1) / 1440) %>%
+  arrange(abs_hour, .by_group = TRUE) %>%
+  mutate(
+    time_hour = abs_hour - first(abs_hour),   # hours since each person's first completed survey
+    time_day  = time_hour / 24
+  ) %>%
   ungroup() %>%
-  arrange(id, time_day) %>%
-  mutate(across(c(zdis,
-        # Stressful Situations
-        esm25,
-        # Negative Affect
-        esm02, esm03, esm06,
-        # Disorganized Experiences
-        esm04, esm07, esm10), as.numeric)) %>%
-  as.data.frame()
-```
-
-```{r}
-data <- data %>%
-  group_by(id) %>%
-  arrange(time_hour, .by_group = TRUE) %>%
-  mutate(gap = time_hour - lag(time_hour)) %>%
-  filter(is.na(gap) | gap >= 5/60) %>%        # drop beeps < 5 min after the previous one
-  select(-gap) %>%
-  ungroup() %>%
-  mutate(across(c(zdis, esm25, esm02, esm03, esm06, esm04, esm07, esm10),
-                as.numeric)) %>%
+  select(-n_day1, -abs_hour) %>%
+  mutate(across(c(zdis, esm24, esm02, esm04, esm07, esm_na,
+                  esm06, esm11, esm15, esm_dis), as.numeric)) %>%
+  arrange(id, time_hour) %>%
   as.data.frame()
 
-# sanity check: should be 0
+# sanity checks: no duplicate times within person; gaps of at least 1.5 h
+data %>% count(id, time_hour) %>% filter(n > 1) %>% nrow()               # should be 0
 data %>% group_by(id) %>% summarise(min_gap = min(diff(time_hour))) %>%
-  filter(min_gap < 5/60) %>% nrow()
+  pull(min_gap) %>% min()                                                  # should be 1.5
 ```
 
 # Descriptives
 ## What is N?
 ```{r}
 n_distinct(data$id)
+
+data %>%
+  group_by(sample) %>%
+  summarise(persons = n_distinct(id), surveys = n()) %>%
+  mutate(surveys_per_person = round(surveys / persons, 1))
+
+data %>% count(id) %>% summarise(mean = mean(n), sd = sd(n), min = min(n), max = max(n))
 ```
 
-### Create Composite Variables
+### Composite Variables
+
+`esm_na` and `esm_dis` come with the file. Check them against the item means (expect ≤ .005: the file rounds composites to 2 decimals).
+One survey is missing a single NA item; the file's `esm_na` there is the mean of the two items that were answered.
 
 ```{r}
-data <- data %>%
-    mutate(esm_na = rowMeans(across(c(esm02, esm03, esm06)), na.rm = F)) %>%
-     mutate(esm_dis = rowMeans(across(c(esm04, esm07, esm10)), na.rm = F))
+data %>%
+  summarise(
+    max_diff_na  = max(abs(rowMeans(across(c(esm02, esm04, esm07)), na.rm = TRUE) - esm_na),  na.rm = TRUE),
+    max_diff_dis = max(abs(rowMeans(across(c(esm06, esm11, esm15)), na.rm = TRUE) - esm_dis), na.rm = TRUE)
+  )
 ```
 
 
@@ -153,7 +177,7 @@ source("R/within_between_cor.R")
 
 wb_cor <- within_between_cor(
   data   = data,
-  vars   = c("esm25", "esm_na", "esm_dis"),
+  vars   = c("esm24", "esm_na", "esm_dis"),
   group  = "id",
   labels = c("Stressful situations", "Negative affect", "Disorganized experiences"),
   file   = "table/within_between_cor.xlsx"
@@ -198,24 +222,24 @@ bar_pct(data, esm_dis)
 
 ```{r}
 (bar_pct(data, esm02) +
-bar_pct(data, esm03) +
-bar_pct(data, esm06)) +
+bar_pct(data, esm04) +
+bar_pct(data, esm07)) +
   plot_layout(ncol = 2)
 ```
 
 ### Disorganized Experiences
 
 ```{r}
-(bar_pct(data, esm04) +
-bar_pct(data, esm07) +
-bar_pct(data, esm10)) +
+(bar_pct(data, esm06) +
+bar_pct(data, esm11) +
+bar_pct(data, esm15)) +
   plot_layout(ncol = 2)
 ```
 
 ### Stressful Situation
 
 ```{r}
-bar_pct(data, esm25)
+bar_pct(data, esm24)
 ```
 
 # Analysis
@@ -297,9 +321,9 @@ plot_ar_cr <- function(dp, labels = NULL, xlim = NULL, cr_ylim = NULL) {
 ```{r}
 ssit_dis_me_mod <- ctModelLavaan('
   # Measurement: 
-  ssit =~ esm25
+  ssit =~ esm24
   dis  =~ esm_dis
-  esm25  ~~ 0*esm25
+  esm24  ~~ 0*esm24
   esm_dis ~~ 0*esm_dis
 
   # Drift: "Y ~ X" = effect of X on the rate of change of Y
@@ -323,7 +347,7 @@ ssit_dis_me_mod <- ctModelLavaan('
   diff_dis  ~~ diff_dis
 
   # Indicator intercepts: person-varying by default; zdis predicts them
-  mm_esm25   ~ zdis
+  mm_esm24   ~ zdis
   mm_esm_dis ~ zdis
 
   # Initial means fixed at 0 (levels carried by the intercepts)
@@ -331,11 +355,11 @@ ssit_dis_me_mod <- ctModelLavaan('
   T0m_dis  ~ 0*1
 ',
   type = "ct", id = "id", time = "time_hour",
-  manifestNames = c("esm25", "esm_dis"),
+  manifestNames = c("esm24", "esm_dis"),
   latentNames   = c("ssit", "dis"),
   TIpredNames   = "zdis", tipredDefault = FALSE,
   manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
-  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+  RESPONSE = matrix(c(0.5, 1,     # esm24: single item, steps of 1   -> halfwidth 1/2
                       1/6, 1),    # esm_dis: mean of 3, steps of 1/3 -> halfwidth 1/6
                     2, 2, byrow = TRUE)
 )
@@ -434,9 +458,9 @@ peak_table(ssit_dis_dp) %>%
 ```{r}
 ssit_na_me_mod <- ctModelLavaan('
   # Measurement: one censored indicator per process (loading fixed to 1)
-  ssit =~ esm25
+  ssit =~ esm24
   na  =~ esm_na
-  esm25  ~~ 0*esm25
+  esm24  ~~ 0*esm24
   esm_na ~~ 0*esm_na
 
   # Drift: "Y ~ X" = effect of X on the rate of change of Y
@@ -460,7 +484,7 @@ ssit_na_me_mod <- ctModelLavaan('
   diff_na  ~~ diff_na
 
   # Indicator intercepts: person-varying by default; zdis predicts them
-  mm_esm25   ~ zdis
+  mm_esm24   ~ zdis
   mm_esm_na ~ zdis
 
   # Initial means fixed at 0 (levels carried by the intercepts)
@@ -468,11 +492,11 @@ ssit_na_me_mod <- ctModelLavaan('
   T0m_na  ~ 0*1
 ',
   type = "ct", id = "id", time = "time_hour",
-  manifestNames = c("esm25", "esm_na"),
+  manifestNames = c("esm24", "esm_na"),
   latentNames   = c("ssit", "na"),
   TIpredNames   = "zdis", tipredDefault = FALSE,
   manifesttype  = c(4, 4), censormin = c(1, 1), censormax = c(7, 7),
-  RESPONSE = matrix(c(0.5, 1,     # esm25: single item, steps of 1   -> halfwidth 1/2
+  RESPONSE = matrix(c(0.5, 1,     # esm24: single item, steps of 1   -> halfwidth 1/2
                       1/6, 1),    # esm_na: mean of 3, steps of 1/3 -> halfwidth 1/6
                     2, 2, byrow = TRUE)
 )
@@ -644,10 +668,10 @@ ct_rows <- function(fit, dp, y) {
     row("Moderation by disorganized schizotypy (zdis → drift)", "Stress → Outcome",        pull_par(s$tipreds, paste0("tip_zdis_", y, "_ssit"))),
     row("Moderation by disorganized schizotypy (zdis → drift)", "Outcome → Stress",        pull_par(s$tipreds, paste0("tip_zdis_ssit_", y))),
     # ---- Between-person: levels ----
-    row("Between-person associations", "zdis → mean stress",                                    pull_par(s$tipreds, "tip_zdis_mm_esm25")),
+    row("Between-person associations", "zdis → mean stress",                                    pull_par(s$tipreds, "tip_zdis_mm_esm24")),
     row("Between-person associations", "zdis → mean outcome",                                   pull_par(s$tipreds, paste0("tip_zdis_mm_esm_", y))),
-    row("Between-person associations", "Mean stress ↔ mean outcome (r)",                        pull_cor(s$rawpopcorr, "mm_esm25", paste0("mm_esm_", y))),
-    row("Between-person associations", "Stress → Outcome effect ↔ mean stress (r)",        pull_cor(s$rawpopcorr, paste0(y, "_ssit"), "mm_esm25")),
+    row("Between-person associations", "Mean stress ↔ mean outcome (r)",                        pull_cor(s$rawpopcorr, "mm_esm24", paste0("mm_esm_", y))),
+    row("Between-person associations", "Stress → Outcome effect ↔ mean stress (r)",        pull_cor(s$rawpopcorr, paste0(y, "_ssit"), "mm_esm24")),
     row("Between-person associations", "Stress → Outcome effect ↔ mean outcome (r)",       pull_cor(s$rawpopcorr, paste0(y, "_ssit"), paste0("mm_esm_", y))),
     # ---- Between-person: heterogeneity ----
     row("Between-person heterogeneity (random-effect SD)", "Stress → Outcome",                  pull_par(s$popsd, paste0(y, "_ssit")), FALSE),

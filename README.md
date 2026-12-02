@@ -6,8 +6,14 @@
 3. Does trait-like Disorganized Schizotypy moderate the association between stressful situations and disorganized experiences?
 4. Does trait-like Disorganized Schizotypy moderate the association between stressful situations and negative affect?
 
+## Data
+
+`data/kemp_2023.dat` (Kemp et al., 2023): 693 participants across 3 samples, ~44 completed surveys each; `-99` = missing.
+Sample 1 is the sample formerly analysed from `data/tk_2020.sav` (old fits archived in `archive/tk_2020/`).
+
 ## Key Variables
 
-`esm25` = Stressful Situation (1-7)  
-`esm_dis` = Disorganized Experiences (Mean)  
-`esm_na` = Negative Affect (Mean)
+`esm24` = Stressful Situation (1-7)  
+`esm_dis` = Disorganized Experiences (mean of `esm06`, `esm11`, `esm15`)  
+`esm_na` = Negative Affect (mean of `esm02`, `esm04`, `esm07`)  
+`zdis` = Disorganized Schizotypy (z)

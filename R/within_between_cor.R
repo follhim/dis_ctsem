@@ -18,7 +18,7 @@
 #   source("R/within_between_cor.R")
 #   wb_cor <- within_between_cor(
 #     data   = data,
-#     vars   = c("esm25", "esm_na", "esm_dis"),
+#     vars   = c("esm24", "esm_na", "esm_dis"),
 #     group  = "id",
 #     labels = c("Stressful situations", "Negative affect", "Disorganized experiences"),
 #     file   = "table/within_between_cor.xlsx"
