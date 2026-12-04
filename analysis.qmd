@@ -13,32 +13,31 @@ execute:
 ```{r}
 # remotes::install_github('cdriveraus/ctsem', force = T)
 # ctJuliaInstall()
-pacman::p_load(tidyverse, ctsem, ntfy)
+pacman::p_load(tidyverse, lubridate, ctsem, ntfy)
 Sys.setenv(NTFY_TOPIC = "sj-models-x7k2q9") 
 ```
 
 ## Import Raw Dataset
 
-Kemp et al. (2023) pooled ESM data: 693 participants from 3 samples (8 signals/day for up to 8 days).
-Sample 1 is the same sample as the earlier `tk_2020.sav` file. The `.dat` file has no header; column
-names follow the Mplus `NAMES` statement. `-99` (and `-99.00`) = missing.
+Kemp et al. (2023) pooled ESM data: 693 participants from 3 samples (8 signals/day for up to 8 days;
+one row per *scheduled* signal, including missed ones). Sample 1 is the same sample as the earlier
+`tk_2020.sav` file. Blank cells and `-99` = missing.
+
+Timing columns: `date` and `time` of the signal; `TimeLag` = time since the day's first answered
+signal; `BeepLag` = time since the previous answered signal; `day` (1–8); `beep` (1–8 within day);
+`signal` (running count per person); `finished` = survey completed.
 
 ```{r}
-kemp_names <- c(
-  "id", "sample", "day", "beep", "signal",
-  sprintf("esm%02d", 1:7), "esm09", "esm11", sprintf("esm%02d", 15:29),
-  "esm_psxm", "esm_psxh", "esm_neg", "esm_dis", "esm_pa", "esm_na",
-  "zpos", "zneg", "zdis"
+org_data <- read_csv(
+  "data/kemp_2023.csv",
+  na = c("", " ", "-99"),
+  col_types = cols(date = col_character(), time = col_character(),
+                   TimeLag = col_character(), BeepLag = col_character(),
+                   .default = col_double())
 )
+names(org_data) <- tolower(names(org_data))
 
-org_data <- read_table(
-  "data/kemp_2023.dat",
-  col_names = kemp_names,
-  col_types = cols(.default = col_double())
-) %>%
-  mutate(across(everything(), ~ na_if(.x, -99)))
-
-stopifnot(ncol(org_data) == 38, n_distinct(org_data$id) == 693)
+stopifnot(n_distinct(org_data$id) == 693)
 data <- org_data
 ```
 
@@ -58,7 +57,7 @@ I found these by matching item means against the composites in the file (checked
 data <- data %>%
     select(
         # Demo, Markers
-        id, sample, day, beep, signal,
+        id, sample, date, time, day, beep, signal, timelag, finished,
         # Disorganized Schizotypy
         zdis,
         # Stressful Situations
@@ -72,32 +71,18 @@ data <- data %>%
 
 ## Create Time Variable
 
-The file has no timestamps. Signals were sent at random within eight 90-minute blocks between
-about 12:00 and 24:00. In the timestamped Sample 1 (`tk_2020.sav`), median signal times were
-about 12:45 + 1.5 h × (beep − 1). So each signal is placed at the **midpoint of its block**:
+Sample 2 has no `date`, but every sample has the time of day and the study `day`. In Samples 1 and 3,
+`day` matches the calendar day (days since the first survey) for every survey except 9 (checked
+below). So time is built the same way for all samples:
 
-`time = (day − 1) × 24 + 12.75 + 1.5 × (block − 1)` hours
-
-Day 1 is usually a partial day: participants started in the afternoon or evening, and day-1 beeps
-are numbered from the first signal they received. So partial day-1 beeps are right-aligned to the
-last blocks of the day (e.g., 5 signals on day 1 → blocks 4–8). Rows in the file are *scheduled*
-signals, including missed ones, so the day-1 count is taken before dropping non-responses.
-
-:::callout-warning
-Because times are approximations, the within-day spacing is a fixed 1.5 h, and each true signal
-time can be up to ~45 min off. Overnight gaps are about 13.5 h. Interpret effects on time scales
-shorter than about 1.5 h with caution.
-:::
+`time = (day − 1) × 24 + time of day` hours
 
 ```{r}
 data <- data %>%
-  group_by(id) %>%
-  mutate(n_day1 = sum(day == 1)) %>%          # scheduled signals on day 1 (incl. missed)
-  ungroup() %>%
   mutate(
-    block     = if_else(day == 1, beep + pmax(8 - n_day1, 0), beep),
-    clock_hr  = 12.75 + 1.5 * (block - 1),    # approx. time of day (hours)
-    abs_hour  = (day - 1) * 24 + clock_hr
+    date     = mdy(date),
+    tod_hour = as.numeric(hms(time), units = "hours"),   # time of day (hours)
+    abs_hour = (day - 1) * 24 + tod_hour
   )
 ```
 
@@ -110,25 +95,55 @@ data <- data %>%
 c(scheduled = org_count, completed = nrow(data), missed = org_count - nrow(data))
 ```
 
+### Drop Surveys With Inconsistent Timing
+
+In 9 surveys (all Sample 3, late beeps 6–8) the calendar date is one day later than `day` implies.
+4 of these also have no `time`. In the others, the time of day is around noon, which can't be the
+6th–8th beep of the day. These look like late or mis-stamped responses, so they are dropped.
+
+```{r}
+data <- data %>%
+  group_by(id) %>%
+  mutate(cal_off = if (all(is.na(date))) NA_real_                 # Sample 2: no dates
+                   else as.numeric(date - min(date, na.rm = TRUE)) - (day - min(day))) %>%
+  ungroup()
+
+data %>%
+  filter(cal_off != 0 | is.na(tod_hour)) %>%
+  select(id, sample, date, time, day, beep, signal, timelag)
+
+n_before <- nrow(data)
+data <- data %>%
+  filter(is.na(cal_off) | cal_off == 0,     # Sample 2: no date, nothing to check
+         !is.na(tod_hour))
+n_before - nrow(data)
+```
+
+### Final Time Variable
+
 ```{r}
 data <- data %>%
   group_by(id) %>%
   arrange(abs_hour, .by_group = TRUE) %>%
+  mutate(gap = abs_hour - lag(abs_hour)) %>%
+  filter(is.na(gap) | gap >= 5/60) %>%        # drop surveys < 5 min after the previous one
   mutate(
     time_hour = abs_hour - first(abs_hour),   # hours since each person's first completed survey
     time_day  = time_hour / 24
   ) %>%
   ungroup() %>%
-  select(-n_day1, -abs_hour) %>%
+  select(-gap, -cal_off, -abs_hour) %>%
   mutate(across(c(zdis, esm24, esm02, esm04, esm07, esm_na,
                   esm06, esm11, esm15, esm_dis), as.numeric)) %>%
   arrange(id, time_hour) %>%
   as.data.frame()
 
-# sanity checks: no duplicate times within person; gaps of at least 1.5 h
-data %>% count(id, time_hour) %>% filter(n > 1) %>% nrow()               # should be 0
+# sanity checks
 data %>% group_by(id) %>% summarise(min_gap = min(diff(time_hour))) %>%
-  pull(min_gap) %>% min()                                                  # should be 1.5
+  filter(min_gap < 5/60) %>% nrow()                                    # should be 0
+data %>% group_by(id) %>% summarise(ordered = all(diff(day * 100 + beep) > 0)) %>%
+  filter(!ordered) %>% nrow()                                          # beeps in time order: should be 0
+summary(data$time_hour)
 ```
 
 # Descriptives
@@ -146,7 +161,7 @@ data %>% count(id) %>% summarise(mean = mean(n), sd = sd(n), min = min(n), max =
 
 ### Composite Variables
 
-`esm_na` and `esm_dis` come with the file. Check them against the item means (expect ≤ .005: the file rounds composites to 2 decimals).
+`esm_na` and `esm_dis` come with the file. Check them against the item means (expect ~0 differences).
 One survey is missing a single NA item; the file's `esm_na` there is the mean of the two items that were answered.
 
 ```{r}

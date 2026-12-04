@@ -8,7 +8,7 @@
 
 ## Data
 
-`data/kemp_2023.dat` (Kemp et al., 2023): 693 participants across 3 samples, ~44 completed surveys each; `-99` = missing.
+`data/kemp_2023.csv` (Kemp et al., 2023): 693 participants across 3 samples, ~44 completed surveys each, with signal date/time (no date in Sample 2); blank or `-99` = missing. (`kemp_2023.dat` is the earlier version without timestamps.)
 Sample 1 is the sample formerly analysed from `data/tk_2020.sav` (old fits archived in `archive/tk_2020/`).
 
 ## Key Variables
