@@ -1,7 +1,22 @@
+# R / RStudio
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
 
+# macOS
+.DS_Store
+
+# Quarto cache
 /.quarto/
+
+# Old and unused files (kept on disk, not in git)
 /archive/
+
+# Cluster job logs
+/logs/
+
+# Fitted models: too big for GitHub (60-180 MB each). Keep them on disk and
+# back them up outside git (see README). The small LOO files stay tracked.
+/model_objects/*
+!/model_objects/*_loo.rds
