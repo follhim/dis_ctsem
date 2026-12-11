@@ -1,9 +1,10 @@
 #!/bin/bash
 # ------------------------------------------------------------------------------
-# Fit the three time-scale models as a SLURM job array (one model per task).
-#   1 = ssit_dis_ts        (zdis effects)
-#   2 = ssit_na_ts         (zdis effects)
-#   3 = ssit_dis_ts_notip  (constrained: no zdis effects)
+# Fit the three models as a SLURM job array (one model per task).
+#   1 = ssit_dis_me        (zdis effects)
+#   2 = ssit_na_me         (zdis effects)
+#   3 = ssit_dis_me_notip  (constrained: no zdis effects)
+#   4 = ssit_na_me_notip   (constrained: no zdis effects)  -> sbatch --array=4 ...
 # Submit from the project root on the cluster:
 #   sbatch cluster/fit_models.sbatch              # all three
 #   sbatch --array=3 cluster/fit_models.sbatch    # just one

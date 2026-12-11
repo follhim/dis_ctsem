@@ -16,10 +16,10 @@ ctJuliaInstall(agree = TRUE)          # Julia + engine packages, under ~/.local/
 print(ctJuliaStatus())
 
 # Smoke test: data prep + model build (no fitting)
-source("R/prep_data.R"); source("R/ts_model.R")
+source("R/prep_data.R"); source("R/models.R")
 d <- prep_data()
 cat(sprintf("Data OK: %d surveys, %d persons\n", nrow(d), length(unique(d$id))))
-for (m in names(ts_models)) {
-  invisible(build_ts_model(ts_models[[m]]$y, ts_models[[m]]$tipred))
+for (m in names(ct_models)) {
+  invisible(build_model(ct_models[[m]]$y, ct_models[[m]]$tipred))
   cat("Model OK:", m, "\n")
 }

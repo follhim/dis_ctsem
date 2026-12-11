@@ -1,21 +1,21 @@
-# Fit one time-scale model by sampling (no separate optimisation step).
+# Fit one model by sampling (no separate optimisation step).
 # Run from the project root:
-#   Rscript cluster/fit_model.R ssit_dis_ts
-#   Rscript cluster/fit_model.R ssit_na_ts
-#   Rscript cluster/fit_model.R ssit_dis_ts_notip
-# Or with no argument inside a SLURM array: model = names(ts_models)[SLURM_ARRAY_TASK_ID]
+#   Rscript cluster/fit_model.R ssit_dis_me
+#   Rscript cluster/fit_model.R ssit_na_me
+#   Rscript cluster/fit_model.R ssit_dis_me_notip
+# Or with no argument inside a SLURM array: model = names(ct_models)[SLURM_ARRAY_TASK_ID]
 
 suppressPackageStartupMessages(library(ctsem))
 source("R/prep_data.R")
-source("R/ts_model.R")
+source("R/models.R")
 
 # ---- which model -------------------------------------------------------------
 args <- commandArgs(trailingOnly = TRUE)
 task <- Sys.getenv("SLURM_ARRAY_TASK_ID")
-model_name <- if (length(args)) args[1] else if (nzchar(task)) names(ts_models)[as.integer(task)] else
-  stop("Give a model name: ", paste(names(ts_models), collapse = ", "))
-if (!model_name %in% names(ts_models)) stop("Unknown model '", model_name, "'")
-spec <- ts_models[[model_name]]
+model_name <- if (length(args)) args[1] else if (nzchar(task)) names(ct_models)[as.integer(task)] else
+  stop("Give a model name: ", paste(names(ct_models), collapse = ", "))
+if (!model_name %in% names(ct_models)) stop("Unknown model '", model_name, "'")
+spec <- ct_models[[model_name]]
 
 ncores <- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "10"))
 out    <- file.path("model_objects", paste0(model_name, "_samp.rds"))
@@ -35,7 +35,7 @@ cat(sprintf("[%s] model = %s | outcome = %s | zdis effects = %s | cores = %d\n",
 data <- prep_data("data/kemp_2023.csv")
 cat(sprintf("Data: %d surveys from %d persons\n", nrow(data), length(unique(data$id))))
 
-mod <- build_ts_model(spec$y, tipred = spec$tipred)
+mod <- build_model(spec$y, tipred = spec$tipred)
 pars <- mod$pars[!is.na(mod$pars$param), ]
 print(pars[!duplicated(pars$param),
            c("matrix", "row", "col", "param", "indvarying", grep("^zdis", names(pars), value = TRUE))])
@@ -48,8 +48,8 @@ fit <- tryCatch(
         optimize      = FALSE,
         priors        = TRUE,
         cores         = ncores,
-        sampleControl = ts_sample_control),
-        # no verbose = 1: its end-of-optimisation report crashed (PosDefException) on ssit_dis_ts_notip
+        sampleControl = ct_sample_control),
+        # no verbose = 1: its end-of-optimisation report can crash (PosDefException)
   error = function(e) { notify(paste(model_name, "FAILED:", conditionMessage(e))); stop(e) }
 )
 saveRDS(fit, out)

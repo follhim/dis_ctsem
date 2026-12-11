@@ -15,13 +15,13 @@ case "${1:-}" in
   up)
     ssh "${OPTS[@]}" "$REMOTE" "mkdir -p $RDIR/data $RDIR/R $RDIR/cluster $RDIR/logs $RDIR/model_objects"
     scp "${OPTS[@]}" data/kemp_2023.csv "$REMOTE:$RDIR/data/"
-    scp "${OPTS[@]}" R/prep_data.R R/ts_model.R "$REMOTE:$RDIR/R/"
+    scp "${OPTS[@]}" R/prep_data.R R/models.R "$REMOTE:$RDIR/R/"
     scp "${OPTS[@]}" cluster/*.R cluster/*.sh cluster/*.sbatch "$REMOTE:$RDIR/cluster/"
     echo "Uploaded to $REMOTE:$RDIR"
     ;;
   down)
     mkdir -p model_objects logs
-    scp "${OPTS[@]}" "$REMOTE:$RDIR/model_objects/*_ts*_samp.rds" "$REMOTE:$RDIR/model_objects/*_loo.rds" model_objects/ || true
+    scp "${OPTS[@]}" "$REMOTE:$RDIR/model_objects/*_me*_samp.rds" "$REMOTE:$RDIR/model_objects/*_me*_loo.rds" model_objects/ || true
     scp "${OPTS[@]}" "$REMOTE:$RDIR/logs/*" logs/ || true
     echo "Downloaded into model_objects/ and logs/"
     ;;

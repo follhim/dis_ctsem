@@ -19,14 +19,15 @@ Sample 1 is the sample formerly analysed from `tk_2020.sav` (now in `archive/unu
 `zdis` = Disorganized Schizotypy (z)
 ## Models
 
-Three continuous-time models with **cross-process time scales** (each cross-effect has its own
-time scale, so Stress → Outcome and Outcome → Stress can differ in timing). Spec: `R/ts_model.R`.
+Three standard 2-process continuous-time models (stress + one outcome, direct cross-effects,
+person-varying drift effects). Spec: `R/models.R`. (An earlier cross-process time-scale version is kept in
+`archive/timescale/`.)
 
 | Model | Outcome | zdis effects | Fit |
 |---|---|---|---|
-| `ssit_dis_ts` | Disorganized experiences | 4 drifts + 2 intercepts | `model_objects/ssit_dis_ts_samp.rds` |
-| `ssit_dis_ts_notip` | Disorganized experiences | none (constrained) | `model_objects/ssit_dis_ts_notip_samp.rds` |
-| `ssit_na_ts` | Negative affect | 4 drifts + 2 intercepts | `model_objects/ssit_na_ts_samp.rds` |
+| `ssit_dis_me` | Disorganized experiences | 4 drifts + 2 intercepts | `model_objects/ssit_dis_me_samp.rds` |
+| `ssit_dis_me_notip` | Disorganized experiences | none (constrained) | `model_objects/ssit_dis_me_notip_samp.rds` |
+| `ssit_na_me` | Negative affect | 4 drifts + 2 intercepts | `model_objects/ssit_na_me_samp.rds` |
 
 All are sampled directly (`ctFit(optimize = FALSE)`), no optimise/reduce step.
 
@@ -56,7 +57,7 @@ bash cluster/sync.sh down
 
 `cluster/fit_model.R` rebuilds the data with `R/prep_data.R` (mirrors the prep in `analysis.qmd`;
 keep the two in step), fits the model, saves `<model>_samp.rds`, and computes PSIS-LOO (`<model>_loo.rds`)
-for comparing `ssit_dis_ts` vs `ssit_dis_ts_notip`.
+for comparing `ssit_dis_me` vs `ssit_dis_me_notip`.
 
 ## Model objects and git
 
